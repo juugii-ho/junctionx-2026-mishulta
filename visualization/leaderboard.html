@@ -31,7 +31,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:#
 </style>
 <div class="wrap">
 <h1>리더보드 전체 분석</h1>
-<p class="sub">JunctionX Korea 2026 × Lablup · 채점 완료 6개 run · 포털 실측 (2026-08-23 00:50 KST)</p>
+<p class="sub">JunctionX Korea 2026 × Lablup · <b>11개 팀 · 22개 run</b> · 포털 실측 (2026-08-23 08:50 KST)</p>
 <p class="sub" style="color:#fbbf24"><b>주의</b> — 5번 "백만 토큰당 점수"는 <b>raw token 기준 추정</b>이다. 공식 토큰효율 점수는 모델별 reference rate 와 캐시 가격을 반영한 <b>normalized cost</b> 이고, 팀마다 모델 구성이 달라(우리 1종 / TheresNoFree 3종) <b>이 표로 공식 효율 순위를 확정할 수 없다.</b></p>
 
 <h2>1. 총점</h2>
@@ -56,10 +56,14 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:#
 <p class="sub">가로축 토큰, 세로축 점수. <span class="k">왼쪽 위가 좋다.</span></p>
 <div class="panel" id="c-scatter"></div>
 
-<h2>5. 토큰 효율 — 백만 토큰당 점수</h2>
+<h2>5. ★ 누적 토큰 — 규정은 "모든 제출 비용 합산"이다</h2>
+<p class="sub">재제출한 팀은 이전 제출분까지 전부 더해진다. <span class="k">우리는 1회 제출이다.</span></p>
+<div class="panel" id="c-cum"></div>
+
+<h2>6. 토큰 효율 — 백만 누적토큰당 점수</h2>
 <div class="panel" id="c-eff"></div>
 
-<h2>6. 입력 / 출력 토큰 구성</h2>
+<h2>7. 입력 / 출력 토큰 구성</h2>
 <div class="panel">
   <div class="legend">
     <span><i style="background:#3b5c8f"></i>입력</span>
@@ -68,25 +72,25 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:#
   <div id="c-io"></div>
 </div>
 
-<h2>7. 문항당 호출 수</h2>
-<p class="sub">147문항 기준. 미공개 팀은 비워 둔다.</p>
+<h2>8. 제출 횟수</h2>
+<p class="sub">붉은색이 재제출한 팀이다. 매 제출의 토큰이 누적된다.</p>
 <div class="panel" id="c-req"></div>
 
-<h2>8. 실행 시간</h2>
+<h2>9. 실행 시간</h2>
 <div class="panel" id="c-time"></div>
 
-<h2>9. 채점 완료율</h2>
+<h2>10. 채점 완료율</h2>
 <p class="sub">graded / items. 100%가 아니면 <span class="k">답이 채점 불가 형식으로 나온 것</span>이다.</p>
 <div class="panel" id="c-graded"></div>
 
 <h2>전체 수치</h2>
 <div class="panel"><table id="tbl"></table>
-<p class="note">LimitedBeanNoodle 은 모델·요청 상세가 공개되지 않아 해당 칸을 비워 두었다. <b>추정치를 채우지 않는다.</b></p></div>
+<p class="note">점수·트랙 정확도는 각 팀의 <b>최고 run</b> 기준이고, 누적 토큰은 <b>모든 run 합계</b>다 — 규정이 그렇게 과금한다.</p></div>
 
 <footer>MISHULTA · 데이터: 포털 리더보드 실측 · 외부 의존성 없음</footer>
 </div>
 <script>
-const R = [{"team": "MISHULTA", "us": true, "score": 0.426, "coding": 21.1, "math": 53.8, "generic": 74.5, "graded": [37, 12, 96], "items": [38, 13, 96], "tin": 2033190, "tout": 496359, "req": 327, "sec": 678, "models": 1}, {"team": "TheresNoFree", "us": false, "score": 0.403, "coding": 26.3, "math": 38.5, "generic": 70.2, "graded": [38, 13, 96], "items": [38, 13, 96], "tin": 732306, "tout": 602207, "req": 279, "sec": 2434, "models": 3}, {"team": "CouchPotato (2nd)", "us": false, "score": 0.254, "coding": 15.8, "math": 23.1, "generic": 47.1, "graded": [37, 12, 95], "items": [38, 13, 96], "tin": 2517590, "tout": 1092162, "req": 634, "sec": 1621, "models": 2}, {"team": "LimitedBeanNoodle", "us": false, "score": 0.253, "coding": 18.4, "math": 30.8, "generic": 33.7, "graded": [37, 12, 88], "items": [38, 13, 96], "tin": 1511452, "tout": 968034, "req": null, "sec": 2138, "models": null}, {"team": "CouchPotato (1st)", "us": false, "score": 0.186, "coding": 18.4, "math": 7.7, "generic": 29.8, "graded": [38, 13, 96], "items": [38, 13, 96], "tin": 2435060, "tout": 946526, "req": 546, "sec": 1222, "models": 2}, {"team": "MakeTheWorldBetter", "us": false, "score": 0.17, "coding": 2.6, "math": 38.5, "generic": 24.4, "graded": [37, 13, 96], "items": [38, 13, 96], "tin": 4430469, "tout": 950912, "req": 1464, "sec": 887, "models": 1}];
+const R = [{"team": "MISHULTA", "us": true, "score": 0.426, "subs": 1, "cum": 2529549, "coding": 21.1, "math": 53.8, "generic": 74.5, "graded": [37, 12, 96], "items": [38, 13, 96], "tin": 2033190, "tout": 496359, "sec": 678}, {"team": "TheresNoFree", "us": false, "score": 0.403, "subs": 1, "cum": 1334513, "coding": 26.3, "math": 38.5, "generic": 70.2, "graded": [38, 13, 96], "items": [38, 13, 96], "tin": 732306, "tout": 602207, "sec": 2434}, {"team": "DemoDayCare", "us": false, "score": 0.393, "subs": 1, "cum": 1764881, "coding": 21.1, "math": 46.2, "generic": 68.9, "graded": [38, 12, 96], "items": [38, 13, 96], "tin": 1250739, "tout": 514142, "sec": 683}, {"team": "CouchPotato", "us": false, "score": 0.373, "subs": 6, "cum": 19705925, "coding": 18.4, "math": 53.8, "generic": 58.6, "graded": [37, 11, 95], "items": [38, 13, 96], "tin": 1742949, "tout": 520058, "sec": 675}, {"team": "Sannabi", "us": false, "score": 0.371, "subs": 2, "cum": 5475811, "coding": 18.4, "math": 46.2, "generic": 65.3, "graded": [38, 11, 88], "items": [38, 13, 96], "tin": 1597128, "tout": 882726, "sec": 890}, {"team": "Noonchcoach", "us": false, "score": 0.35, "subs": 1, "cum": 2269351, "coding": 10.5, "math": 46.2, "generic": 72.9, "graded": [36, 12, 96], "items": [38, 13, 96], "tin": 1845542, "tout": 423809, "sec": 524}, {"team": "RareSuSi", "us": false, "score": 0.313, "subs": 2, "cum": 7390712, "coding": 21.1, "math": 38.5, "generic": 44.6, "graded": [37, 13, 96], "items": [38, 13, 96], "tin": 2566432, "tout": 1056367, "sec": 1490}, {"team": "LimitedBeanNoodle", "us": false, "score": 0.296, "subs": 2, "cum": 5561837, "coding": 21.1, "math": 46.2, "generic": 30.1, "graded": [37, 13, 34], "items": [38, 13, 96], "tin": 1903769, "tout": 1178582, "sec": 4870}, {"team": "MakeTheWorldBetter", "us": false, "score": 0.236, "subs": 4, "cum": 18383913, "coding": 2.6, "math": 61.5, "generic": 27.5, "graded": [38, 13, 96], "items": [38, 13, 96], "tin": 3570319, "tout": 1257988, "sec": 1246}, {"team": "beaks", "us": false, "score": 0.142, "subs": 1, "cum": 5013416, "coding": 0.0, "math": 30.8, "generic": 26.0, "graded": [36, 13, 96], "items": [38, 13, 96], "tin": 3896354, "tout": 1117062, "sec": 1179}, {"team": "Monstorous", "us": false, "score": 0.092, "subs": 1, "cum": 6143747, "coding": 5.3, "math": 7.7, "generic": 18.8, "graded": [32, 12, 85], "items": [38, 13, 96], "tin": 5368135, "tout": 775612, "sec": 2971}];
 const W = 1060, BH = 26, GAP = 12, PAD = 176;
 
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -178,7 +182,9 @@ bars('c-score', R.map(r=>r.score), {max:.46, color:r=>r.us?'#4ade80':'#60a5fa',
 grouped('c-track');
 contrib('c-contrib');
 scatter('c-scatter');
-bars('c-eff', R.map(r=>r.score/((r.tin+r.tout)/1e6)), {max:.32,
+bars('c-cum', R.map(r=>r.cum), {max:2.1e7, color:(r,v)=>r.us?'#4ade80':(r.subs>1?'#f87171':'#60a5fa'),
+     fmtv:v=>v.toLocaleString()});
+bars('c-eff', R.map(r=>r.score/(r.cum/1e6)), {max:.32,
      color:r=>r.us?'#4ade80':'#60a5fa', fmtv:v=>v.toFixed(3)});
 
 /* 입출력 누적 */
@@ -196,8 +202,8 @@ bars('c-eff', R.map(r=>r.score/((r.tin+r.tout)/1e6)), {max:.32,
   document.getElementById('c-io').innerHTML=s+'</svg>';
 })();
 
-bars('c-req', R.map(r=>r.req==null?null:r.req/147), {max:10.2,
-     color:r=>r.us?'#4ade80':'#f87171', fmtv:v=>v.toFixed(1)+'회'});
+bars('c-req', R.map(r=>r.subs), {max:6.2, color:(r,v)=>v>1?'#f87171':(r.us?'#4ade80':'#60a5fa'),
+     fmtv:v=>v+'회'});
 bars('c-time', R.map(r=>r.sec), {max:2500, color:r=>r.us?'#4ade80':'#60a5fa',
      fmtv:mmss});
 bars('c-graded', R.map(r=>r.graded.reduce((a,b)=>a+b,0)/r.items.reduce((a,b)=>a+b,0)*100),
@@ -205,17 +211,15 @@ bars('c-graded', R.map(r=>r.graded.reduce((a,b)=>a+b,0)/r.items.reduce((a,b)=>a+
       fmtv:v=>v.toFixed(1)+'%'});
 
 document.getElementById('tbl').innerHTML =
- `<tr><th>팀</th><th class="n">총점</th><th class="n">coding</th><th class="n">math</th>
-  <th class="n">generic</th><th class="n">총 토큰</th><th class="n">백만당</th>
-  <th class="n">요청</th><th class="n">문항당</th><th class="n">모델</th><th class="n">시간</th>
-  <th class="n">채점률</th></tr>` +
- R.map(r=>{const t=r.tin+r.tout, g=r.graded.reduce((a,b)=>a+b,0), it=r.items.reduce((a,b)=>a+b,0);
+ `<tr><th>팀</th><th class="n">총점</th><th class="n">제출</th><th class="n">누적 토큰</th>
+  <th class="n">백만당</th><th class="n">coding</th><th class="n">math</th><th class="n">generic</th>
+  <th class="n">시간</th><th class="n">채점률</th></tr>` +
+ R.map(r=>{const g=r.graded.reduce((a,b)=>a+b,0), it=r.items.reduce((a,b)=>a+b,0);
   return `<tr class="${r.us?'us':''}"><td>${esc(r.team)}</td>
-   <td class="n">${r.score.toFixed(3)}</td><td class="n">${r.coding}%</td>
-   <td class="n">${r.math}%</td><td class="n">${r.generic}%</td>
-   <td class="n">${fmt(t)}</td><td class="n">${(r.score/(t/1e6)).toFixed(3)}</td>
-   <td class="n">${fmt(r.req)}</td><td class="n">${r.req?(r.req/147).toFixed(1):'—'}</td>
-   <td class="n">${r.models??'—'}</td><td class="n">${mmss(r.sec)}</td>
-   <td class="n">${(g/it*100).toFixed(1)}%</td></tr>`}).join('');
+   <td class="n">${r.score.toFixed(3)}</td>
+   <td class="n" style="${r.subs>1?'color:#f87171;font-weight:700':''}">${r.subs}</td>
+   <td class="n">${fmt(r.cum)}</td><td class="n">${(r.score/(r.cum/1e6)).toFixed(3)}</td>
+   <td class="n">${r.coding}%</td><td class="n">${r.math}%</td><td class="n">${r.generic}%</td>
+   <td class="n">${mmss(r.sec)}</td><td class="n">${(g/it*100).toFixed(1)}%</td></tr>`}).join('');
 </script>
 </html>
