@@ -40,7 +40,21 @@ COST = {
 
 
 def load_env() -> tuple[str, str]:
+    """환경변수를 먼저 보고, 없으면 로컬 시크릿 파일로 떨어진다.
+
+    공개 저장소에서 돌릴 때는 이렇게 쓴다:
+        export LABLUP_BASE_URL=...  LABLUP_API_KEY=...
+    """
+    _url, _key = os.environ.get("LABLUP_BASE_URL"), os.environ.get("LABLUP_API_KEY")
+    if _url and _key:
+        return _url.rstrip("/"), _key
+
     env = ROOT.parent.parent.parent / ".secrets" / "lablup_junction.env"
+    if not env.exists():
+        raise SystemExit(
+            "LABLUP_BASE_URL / LABLUP_API_KEY 를 환경변수로 설정하거나 "
+            f"{env} 를 두세요."
+        )
     conf = dict(
         line.split("=", 1)
         for line in env.read_text().splitlines()
