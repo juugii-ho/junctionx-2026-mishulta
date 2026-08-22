@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>MISHULTA — How we cut it down</title><style>
+@page { size: 1280px 720px; margin: 0; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Inter","Pretendard",sans-serif;
+     color:#0f1720;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1280px;height:720px;padding:64px 76px;position:relative;
+   page-break-after:always;display:flex;flex-direction:column;overflow:hidden}
+.s:last-child{page-break-after:auto}
+.n{position:absolute;right:44px;bottom:34px;font:600 13px/1 ui-monospace,monospace;color:#b6c0cc}
+.kicker{font:600 15px/1 ui-monospace,monospace;color:#2563eb;letter-spacing:.14em;
+        text-transform:uppercase;margin-bottom:20px}
+h1{font-size:62px;line-height:1.06;letter-spacing:-1.8px;font-weight:800}
+h2{font-size:41px;line-height:1.14;letter-spacing:-1px;font-weight:750;margin-bottom:22px}
+.lead{font-size:23px;line-height:1.5;color:#3c4a5a;margin-top:20px;max-width:1000px}
+.big{font:800 130px/1 -apple-system,sans-serif;letter-spacing:-5px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.grn{color:#16a34a} .red{color:#dc2626} .blu{color:#2563eb} .amb{color:#b45309}
+.gry{color:#64748b}
+.row{display:flex;gap:22px;margin-top:26px}
+.card{flex:1;background:#f6f8fb;border:1px solid #e3e9f0;border-radius:14px;padding:22px 24px}
+.card .v{font:800 46px/1 -apple-system,sans-serif;letter-spacing:-2px}
+.card .l{font-size:14.5px;color:#5b6b7d;margin-top:9px;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:19px;margin-top:22px}
+th,td{padding:11px 13px;border-bottom:1px solid #e3e9f0;text-align:left}
+th{font-size:14px;color:#64748b;font-weight:650;text-transform:uppercase;letter-spacing:.05em}
+td.n2,th.n2{text-align:right;font-family:ui-monospace,monospace}
+tr.hi{background:#effdf4} tr.hi td{color:#15803d;font-weight:650}
+.quote{background:#0f1720;color:#e6edf3;border-radius:14px;padding:26px 30px;margin-top:24px;
+       font:16.5px/1.6 ui-monospace,monospace;white-space:pre-wrap}
+ul{margin-top:20px;padding-left:26px} li{font-size:21px;line-height:1.62;margin:11px 0}
+.foot{margin-top:auto;font-size:15.5px;color:#7b8896;border-top:1px solid #e3e9f0;padding-top:16px}
+.tag{display:inline-block;background:#eff4fb;border:1px solid #d7e2f0;border-radius:999px;
+     padding:6px 15px;font:600 14px/1 ui-monospace,monospace;color:#2563eb;margin-right:9px}
+</style><div class="s">
+  <div class="kicker">JunctionX Korea 2026 × Lablup · Team MISHULTA</div>
+  <h1>We built a squad,<br>then took the agents away</h1>
+  <div class="lead">Every step below was decided by measurement — including the four ideas from the literature that we tried and threw out.</div>
+  <div class="row">
+    <div class="card"><div class="v grn">#1</div><div class="l">Benchmark rank</div></div>
+    <div class="card"><div class="v">0.426</div><div class="l">Total score</div></div>
+    <div class="card"><div class="v">1</div><div class="l">Agent · 1 model</div></div>
+    <div class="card"><div class="v">11m18s</div><div class="l">Wall clock — fastest</div></div>
+  </div>
+  <div class="foot">How we cut it down · the trace behind each decision</div><div class="n">1</div></div><div class="s"><div class="kicker">Step 1 · the obvious build</div><h2>More agents did not mean more coverage.<br>It meant more tasks.</h2><table><tr><th>Squad</th><th>Agents</th><th>Tasks the planner created</th></tr>
+ <tr><td>Router-3</td><td class="n2">3</td><td class="mono">2</td></tr>
+ <tr><td>Specialist-4</td><td class="n2">4</td><td class="mono">1 &nbsp; 4</td></tr>
+ <tr><td>Universal-Heavy-2</td><td class="n2">2</td><td class="mono">3</td></tr></table>
+ <div class="lead">Every extra task re-sends the whole problem and is billed again.
+ Split runs averaged <b>5,985 tokens</b>; single-task runs, <b>1,444</b>.</div><div class="foot">Measured on our own AI:GO traces — runs/gui/c01–c03</div><div class="n">2</div></div><div class="s"><div class="kicker">Step 2 · cut to one agent</div><h2>One agent still split the work into five.</h2><table><tr><th>Instruction given to the planner</th><th class="n2">Tasks</th><th class="n2">Tokens</th></tr>
+ <tr><td>a plain request</td><td class="n2">3</td><td class="n2">4,060</td></tr>
+ <tr><td>"You are a <b>squad</b> solving…"</td><td class="n2 red">5</td><td class="n2 red">13,215</td></tr>
+ <tr class="hi"><td>"You are solving… <b>by yourself</b>"</td><td class="n2">1</td><td class="n2">—</td></tr></table>
+ <div class="lead">Same squad. Same model. <b>The wording of one line moved task count from 5 to 1.</b>
+ Cutting agent count was only half the fix.</div><div class="n">3</div></div><div class="s"><div class="kicker">Step 3 · the answer was being cut off</div><h2>The model knew the answer.<br>It never got it out.</h2><div class="row">
+ <div class="card"><div class="v red">18 → 0</div><div class="l">answers lost to truncation</div></div>
+ <div class="card"><div class="v grn">28.8% → 52.5%</div><div class="l">math accuracy, same model</div></div>
+ <div class="card"><div class="v">0</div><div class="l">facts about math added to the prompt</div></div></div>
+ <div class="lead">The grader reads the <b>last</b> answer line and ignores everything before it.
+ So we told the model to write an answer the moment it had one, then overwrite it while it kept thinking.
+ <b>Nothing about how to solve the problem changed.</b></div><div class="n">4</div></div><div class="s"><div class="kicker">Step 4 · a trap in the task itself</div><h2>The model copied the example<br>and scored zero.</h2><div class="quote">*** PATCH START ***
+path/to/file.py          ← this is in the task's own REQUIRED OUTPUT block
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; SEARCH</div>
+ <div class="lead">It was not a hallucination. <b><span class="mono">path/to/file.py</span> is the placeholder
+ the task prints as a format example</b> — and unlike <span class="mono">&lt;answer&gt;</span> or
+ <span class="mono">&lt;letter&gt;</span> in the other tracks, it has no angle brackets and looks like a real path.
+ We measured the other two tracks: our model never copied those. Only this one.</div><div class="foot">Verified across 354 responses on math — zero placeholder copies there</div><div class="n">5</div></div><div class="s"><div class="kicker">Step 5 · what the literature promised, and what we got</div><h2>We tried four published methods.<br>All four lost.</h2><table><tr><th>Method</th><th>Reported</th><th>Our measurement</th></tr>
+ <tr><td>Self-consistency (majority vote)</td><td>GSM8K +17.9 pp</td>
+     <td class="red">3× tokens, 52.5% → 45.8% (p = 0.344)</td></tr>
+ <tr><td>Cheap-model gate + escalation</td><td>40–74% cost cut</td>
+     <td class="red">lost to the single strong model</td></tr>
+ <tr><td>logprob confidence routing</td><td>r = 0.59–0.66</td>
+     <td class="red">AUROC 0.743, still lost</td></tr>
+ <tr><td>Budget-in-the-prompt (TALE-EP)</td><td>75.7% fewer tokens</td>
+     <td class="red">0.14% fewer tokens</td></tr></table>
+ <div class="lead">We kept none of them. <b>What worked was never about reasoning better —
+ it was about letting a finished answer leave the building.</b></div><div class="n">6</div></div><div class="s"><div class="kicker">Result</div><h2>First place — and a prediction that was badly wrong.</h2><table><tr><th>Track</th><th class="n2">practice</th><th class="n2">hidden</th><th class="n2">drop</th></tr>
+ <tr><td>coding</td><td class="n2">65%</td><td class="n2">21.1%</td><td class="n2 red">−43.9 pp</td></tr>
+ <tr><td>math</td><td class="n2">76.3%</td><td class="n2">53.8%</td><td class="n2 amb">−22.5 pp</td></tr>
+ <tr class="hi"><td>generic</td><td class="n2">76.2%</td><td class="n2">74.5%</td><td class="n2">−1.7 pp</td></tr></table>
+ <div class="lead">We predicted <b>0.707</b> and scored <b>0.426</b>. Estimating 38 hidden coding items
+ from 20 practice items was not sound. <b>Generic held almost exactly</b> — that is the cleanest evidence
+ the prompt changed how the model works, not what it knows.</div><div class="n">7</div></div><div class="s"><div class="kicker">What we still got wrong</div><h2>We told the planner not to split.<br>The runtime sent the problem again anyway.</h2><div class="quote">planner replied but produced no tasks, so the request was not decomposed.
+Each agent was given the whole request instead.</div>
+ <div class="row">
+ <div class="card"><div class="v red">6,218</div><div class="l">our input tokens per request</div></div>
+ <div class="card"><div class="v">2,625</div><div class="l">the team behind us</div></div>
+ <div class="card"><div class="v grn">70%</div><div class="l">our output size vs theirs</div></div></div>
+ <div class="lead"><b>The surprise was not verbose output. It was duplicated input.</b>
+ We found this only after the scored run, by reading the trace we had been publishing all along.</div><div class="n">8</div></div></html>

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>MISHULTA — Same model, 2.5x the score</title><style>
+@page { size: 1280px 720px; margin: 0; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Inter","Pretendard",sans-serif;
+     color:#0f1720;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.s{width:1280px;height:720px;padding:64px 76px;position:relative;
+   page-break-after:always;display:flex;flex-direction:column;overflow:hidden}
+.s:last-child{page-break-after:auto}
+.n{position:absolute;right:44px;bottom:34px;font:600 13px/1 ui-monospace,monospace;color:#b6c0cc}
+.kicker{font:600 15px/1 ui-monospace,monospace;color:#2563eb;letter-spacing:.14em;
+        text-transform:uppercase;margin-bottom:20px}
+h1{font-size:62px;line-height:1.06;letter-spacing:-1.8px;font-weight:800}
+h2{font-size:41px;line-height:1.14;letter-spacing:-1px;font-weight:750;margin-bottom:22px}
+.lead{font-size:23px;line-height:1.5;color:#3c4a5a;margin-top:20px;max-width:1000px}
+.big{font:800 130px/1 -apple-system,sans-serif;letter-spacing:-5px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.grn{color:#16a34a} .red{color:#dc2626} .blu{color:#2563eb} .amb{color:#b45309}
+.gry{color:#64748b}
+.row{display:flex;gap:22px;margin-top:26px}
+.card{flex:1;background:#f6f8fb;border:1px solid #e3e9f0;border-radius:14px;padding:22px 24px}
+.card .v{font:800 46px/1 -apple-system,sans-serif;letter-spacing:-2px}
+.card .l{font-size:14.5px;color:#5b6b7d;margin-top:9px;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:19px;margin-top:22px}
+th,td{padding:11px 13px;border-bottom:1px solid #e3e9f0;text-align:left}
+th{font-size:14px;color:#64748b;font-weight:650;text-transform:uppercase;letter-spacing:.05em}
+td.n2,th.n2{text-align:right;font-family:ui-monospace,monospace}
+tr.hi{background:#effdf4} tr.hi td{color:#15803d;font-weight:650}
+.quote{background:#0f1720;color:#e6edf3;border-radius:14px;padding:26px 30px;margin-top:24px;
+       font:16.5px/1.6 ui-monospace,monospace;white-space:pre-wrap}
+ul{margin-top:20px;padding-left:26px} li{font-size:21px;line-height:1.62;margin:11px 0}
+.foot{margin-top:auto;font-size:15.5px;color:#7b8896;border-top:1px solid #e3e9f0;padding-top:16px}
+.tag{display:inline-block;background:#eff4fb;border:1px solid #d7e2f0;border-radius:999px;
+     padding:6px 15px;font:600 14px/1 ui-monospace,monospace;color:#2563eb;margin-right:9px}
+</style><div class="s">
+  <div class="kicker">JunctionX Korea 2026 × Lablup · Team MISHULTA</div>
+  <h1>Same model.<br>2.5× the score.</h1>
+  <div class="lead">Two teams ran the identical single model on the identical hidden set. One scored 0.426. The other, 0.170. Nothing about the weights explains it.</div>
+  <div class="row">
+    <div class="card"><div class="v grn">#1</div><div class="l">Benchmark rank</div></div>
+    <div class="card"><div class="v">0.426</div><div class="l">Total score</div></div>
+    <div class="card"><div class="v">1</div><div class="l">Agent · 1 model</div></div>
+    <div class="card"><div class="v">11m18s</div><div class="l">Wall clock — fastest</div></div>
+  </div>
+  <div class="foot">A team-by-team reading of the public leaderboard</div><div class="n">1</div></div><div class="s"><div class="kicker">The board</div><h2>Every scored run, and what it cost.</h2><table><tr><th>Team</th><th class="n2">Score</th><th class="n2">Models</th>
+ <th class="n2">Calls / item</th><th class="n2">Tokens</th></tr>
+ <tr class="hi"><td>MISHULTA</td><td class="n2">0.426</td><td class="n2">1</td>
+     <td class="n2">2.22</td><td class="n2">2,529,549</td></tr>
+ <tr><td>TheresNoFree</td><td class="n2">0.403</td><td class="n2">3</td>
+     <td class="n2">1.90</td><td class="n2">1,334,513</td></tr>
+ <tr><td>CouchPotato</td><td class="n2">0.254</td><td class="n2">2</td>
+     <td class="n2">4.31</td><td class="n2">3,609,752</td></tr>
+ <tr><td>LimitedBeanNoodle</td><td class="n2">0.253</td><td class="n2">—</td>
+     <td class="n2">—</td><td class="n2">2,479,486</td></tr>
+ <tr><td>MakeTheWorldBetter</td><td class="n2">0.170</td><td class="n2">1</td>
+     <td class="n2 red">10.0</td><td class="n2">5,381,381</td></tr></table><div class="n">2</div></div><div class="s"><div class="kicker">The control experiment nobody designed</div><h2>Two teams, one model, opposite ends of the board.</h2><div class="row">
+ <div class="card"><div class="v grn">0.426</div><div class="l"><b>MISHULTA</b><br>gpt-oss-120b · <b>2.2 calls</b> per item</div></div>
+ <div class="card"><div class="v red">0.170</div><div class="l"><b>MakeTheWorldBetter</b><br>gpt-oss-120b · <b>10.0 calls</b> per item</div></div></div>
+ <div class="lead">Same weights, same questions, same 147 items. Their coding score was <b>2.6%</b> — 1 item
+ out of 38. That reads less like "solved it badly" and more like <b>the answer never left in the required
+ format</b>. Calling the model more did not buy accuracy; it bought fragmentation.</div><div class="n">3</div></div><div class="s"><div class="kicker">Where the 0.023 actually came from</div><h2>We lost coding. We won on two math questions.</h2><table><tr><th>Track</th><th class="n2">Ours</th><th class="n2">TheresNoFree</th>
+ <th class="n2">Δ items</th><th class="n2">Δ score</th></tr>
+ <tr><td>coding</td><td class="n2">8 / 38</td><td class="n2">10 / 38</td>
+     <td class="n2 red">−2</td><td class="n2 red">−0.0263</td></tr>
+ <tr class="hi"><td>math</td><td class="n2">7 / 13</td><td class="n2">5 / 13</td>
+     <td class="n2">+2</td><td class="n2">+0.0385</td></tr>
+ <tr><td>generic</td><td class="n2">71.5 / 96</td><td class="n2">67.4 / 96</td>
+     <td class="n2">+4.1</td><td class="n2">+0.0107</td></tr>
+ <tr><td colspan="4"><b>Net</b></td><td class="n2 grn"><b>+0.0229</b></td></tr></table>
+ <div class="lead">The gap between first and second is <b>0.023</b>. Math has only 13 items, so
+ <b>one question there is worth 0.0192</b> — more than seven generic questions.</div><div class="n">4</div></div><div class="s"><div class="kicker">Mixing models did not pay</div><h2>The teams that mixed did worse on the tracks they mixed for.</h2><table><tr><th>Team</th><th>Composition</th><th class="n2">generic</th></tr>
+ <tr class="hi"><td>MISHULTA</td><td>gpt-oss only — <b>no Qwen at all</b></td><td class="n2">74.5%</td></tr>
+ <tr><td>CouchPotato</td><td>Qwen 203 + gpt-oss 431</td><td class="n2">47.1%</td></tr>
+ <tr><td>CouchPotato (1st run)</td><td>Qwen 219 + gpt-oss 327</td><td class="n2">29.8%</td></tr></table>
+ <div class="lead">Our own practice runs did find a case where the small model wins — <b>Qwen3-32B matched
+ gpt-oss on generic at 69% of the tokens.</b> But the submitted squad is shared across all three tracks,
+ so we could not route generic separately. <b>The track's premise held in our lab and was blocked by the format.</b></div><div class="n">5</div></div><div class="s"><div class="kicker">What it actually cost us</div><h2>We were first on the benchmark and second on tokens.</h2><div class="row">
+ <div class="card"><div class="v red">6,218</div><div class="l">our input tokens / request</div></div>
+ <div class="card"><div class="v">2,625</div><div class="l">TheresNoFree</div></div>
+ <div class="card"><div class="v grn">1,518</div><div class="l">our output / request — <b>30% below theirs</b></div></div></div>
+ <div class="quote">planner replied but produced no tasks, so the request was not decomposed.
+Each agent was given the whole request instead.</div>
+ <div class="lead">We forbade task splitting. The planner obeyed and returned nothing, so the runtime
+ handed the <b>entire problem to the solver a second time</b>. One task — two full copies of the input.</div><div class="n">6</div></div><div class="s"><div class="kicker">What we would do next</div><h2>Fix the handoff, not the prompt.</h2><ul>
+ <li><b>Planner-as-solver.</b> Let the planner answer, and pass a short handoff instead of the whole problem again.
+ On our numbers that removes most of the 2.37× input gap.</li>
+ <li><b>Route generic to the small model.</b> Qwen matched gpt-oss there at 69% of the tokens — but the squad
+ is shared across tracks, so this needs per-track agent selection driven by the one-shot prompt, not the planner.</li>
+ <li><b>Stop predicting from practice.</b> We estimated 0.707 and scored 0.426. Twenty practice items do not
+ forecast thirty-eight hidden ones.</li></ul>
+ <div class="lead">None of this is a prompt tweak. <b>The endpoint is non-deterministic — the same prompt at
+ temperature 0 produced different patches on 16 of 20 items</b> — so prompt A/B testing here measures noise.</div><div class="n">7</div></div></html>
