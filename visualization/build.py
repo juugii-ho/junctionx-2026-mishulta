@@ -12,16 +12,16 @@ DATA = json.loads((ROOT / "slim.json").read_text(encoding="utf-8"))
 
 # 리더보드 실측 (포털 공개 화면, 2026-08-22)
 LEADERBOARD = [
+    {"team": "MISHULTA (우리)", "score": 0.426, "tokens": 2529549, "requests": 327,
+     "models": 1, "coding": 21.1, "math": 53.8, "generic": 74.5},
     {"team": "TheresNoFree", "score": 0.403, "tokens": 1334513, "requests": 279,
      "models": 3, "coding": 26.3, "math": 38.5, "generic": 70.2},
+    {"team": "CouchPotato", "score": 0.254, "tokens": 3609752, "requests": 634,
+     "models": 2, "coding": 15.8, "math": 23.1, "generic": 47.1},
     {"team": "LimitedBeanNoodle", "score": 0.253, "tokens": 2479486, "requests": None,
-     "models": None, "coding": None, "math": None, "generic": None},
-    {"team": "CouchPotato", "score": 0.186, "tokens": 3381586, "requests": 546,
-     "models": 2, "coding": 18.4, "math": 7.7, "generic": 29.8},
+     "models": None, "coding": 18.4, "math": 30.8, "generic": 33.7},
     {"team": "MakeTheWorldBetter", "score": 0.170, "tokens": 5381381, "requests": 1464,
      "models": 1, "coding": 2.6, "math": 38.5, "generic": 24.4},
-    {"team": "MISHULTA (우리)", "score": None, "tokens": None, "requests": 147,
-     "models": 1, "coding": 65.0, "math": 76.3, "generic": 76.2},
 ]
 
 HTML = r"""<!doctype html>
@@ -107,9 +107,9 @@ footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:#
 </style>
 <div class="wrap">
 
-<h1>에이전트를 <span class="solo">1명</span>으로 줄이는 것만으론 부족했다</h1>
-<p class="sub">같은 문제, 다른 구성 — 실행 로그가 답한다. <span class="k">1명으로 만들어도 지시가 나쁘면 작업을 5개로 쪼갠다.</span></p>
-<p class="en">Cutting the squad to one agent was not enough — the planner still fragmented the task until we changed the instruction.</p>
+<h1>에이전트 <span class="solo">1명</span>이 모델 호출 1회를 뜻하지 않았다</h1>
+<p class="sub">채점 결과 <span class="solo">1위 · 0.426</span>. 같은 문제를 다른 구성에 넣은 로그가 이유를 말한다 — <span class="k">1명으로 만들어도 지시가 나쁘면 5개로 쪼개고, 쪼개지 말라고 하면 런타임이 문제를 다시 보낸다.</span></p>
+<p class="en">Ranked #1 with one agent — but one agent did not mean one model call. The surprise was not verbose output; it was duplicated input.</p>
 
 <div class="panel grid kpis" id="kpis"></div>
 
@@ -150,7 +150,7 @@ footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:#
 <h2>6. 이 판에서는, 많이 부른 팀이 전부 낮았다</h2>
 <p class="sub">공개 리더보드 실측. <span class="k">채점된 네 팀 모두 토큰 순위와 점수 순위가 정확히 역순이다.</span> 다만 이것은 상관이지 인과의 증명은 아니다 — 아래 각주를 함께 읽어야 한다.</p>
 <div class="panel"><table id="lb"></table>
-<p class="note"><b>호출을 10회로 늘리는 방법은 둘이고 효과가 정반대다.</b> (A) 같은 문제를 여러 번 풀고 <b>다수결</b> — 이론상 이득이 나야 한다(Wang 2022, GSM8K +17.9%p). (B) 한 문제를 여러 <b>작업으로 분해</b> — 맥락이 흩어지고 최종 형식이 깨진다.<br>4위 팀은 <b>우리와 같은 gpt-oss-120b 단일 모델</b>로 문항당 <b>10회</b>를 호출해 coding <b>2.6%</b>를 받았다. 2.6%는 "잘 못 풀었다"보다 <b>"답이 규정 형식으로 나오지 못했다"</b>에 가까운 값이라 (B)로 추정되지만, <b>리더보드는 요청 수만 보여줄 뿐 그 요청이 무엇이었는지는 알려주지 않는다. 우리는 단정하지 않는다.</b><br>우리가 직접 확인한 것은 이것이다 — <b>다수결(A)을 우리 조건에서 실측했더니 토큰 3배를 쓰고 52.5%→45.8%로 내려갔다</b>(McNemar p=0.344, 유의하지 않음). 문헌이 지지해도 이 판에서는 서지 않았다.<br>우리 행의 정확도는 practice 실측이고 hidden 점수는 아직 나오지 않았다. <b>추정치를 실측처럼 쓰지 않기 위해 총점을 비워 둔다.</b></p></div>
+<p class="note"><b>⚠️ 이 표의 "백만토큰당"은 raw token 기준 추정이다.</b> 공식 토큰효율 점수는 모델별 reference rate 와 캐시 가격을 반영한 <b>normalized cost</b> 이고, 팀마다 쓰는 모델 구성이 다르다(TheresNoFree 3종 / 우리 1종). <b>우리가 효율 2위라고 확정할 수 없다.</b><br><b>호출을 10회로 늘리는 방법은 둘이고 효과가 정반대다.</b> (A) 같은 문제를 여러 번 풀고 <b>다수결</b> — 이론상 이득이 나야 한다(Wang 2022, GSM8K +17.9%p). (B) 한 문제를 여러 <b>작업으로 분해</b> — 맥락이 흩어지고 최종 형식이 깨진다.<br>4위 팀은 <b>우리와 같은 gpt-oss-120b 단일 모델</b>로 문항당 <b>10회</b>를 호출해 coding <b>2.6%</b>를 받았다. 2.6%는 "잘 못 풀었다"보다 <b>"답이 규정 형식으로 나오지 못했다"</b>에 가까운 값이라 (B)로 추정되지만, <b>리더보드는 요청 수만 보여줄 뿐 그 요청이 무엇이었는지는 알려주지 않는다. 우리는 단정하지 않는다.</b><br>우리가 직접 확인한 것은 이것이다 — <b>다수결(A)을 우리 조건에서 실측했더니 토큰 3배를 쓰고 52.5%→45.8%로 내려갔다</b>(McNemar p=0.344, 유의하지 않음). 문헌이 지지해도 이 판에서는 서지 않았다.<br>우리 행의 정확도는 practice 실측이고 hidden 점수는 아직 나오지 않았다. <b>추정치를 실측처럼 쓰지 않기 위해 총점을 비워 둔다.</b></p></div>
 
 <h2>이 화면이 심사 기준을 어떻게 다루는가</h2>
 <div class="panel crit">

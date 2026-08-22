@@ -73,6 +73,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:#
 <div class="wrap">
 <h1>리더보드 전체 분석</h1>
 <p class="sub">JunctionX Korea 2026 × Lablup · 채점 완료 6개 run · 포털 실측 (2026-08-23 00:50 KST)</p>
+<p class="sub" style="color:#fbbf24"><b>주의</b> — 5번 "백만 토큰당 점수"는 <b>raw token 기준 추정</b>이다. 공식 토큰효율 점수는 모델별 reference rate 와 캐시 가격을 반영한 <b>normalized cost</b> 이고, 팀마다 모델 구성이 달라(우리 1종 / TheresNoFree 3종) <b>이 표로 공식 효율 순위를 확정할 수 없다.</b></p>
 
 <h2>1. 총점</h2>
 <div class="panel" id="c-score"></div>

@@ -1,10 +1,10 @@
-# Cutting the squad to one agent was not enough
+# One agent did not mean one model call
 
-**Team MISHULTA** · JunctionX Korea 2026 × Lablup
+**Team MISHULTA** · JunctionX Korea 2026 × Lablup — **ranked #1, score 0.426**
 Track — *Build the Best Agent Squad: Beat One Large Model with Multiple Small Models*
 
-> We built a multi-agent squad, measured it, and then **took the agents away one by one**.
-> The traces below are why.
+> We built a multi-agent squad, measured it, and took the agents away one by one.
+> Then the scored run showed us what we had missed.
 
 ---
 
@@ -12,6 +12,7 @@ Track — *Build the Best Agent Squad: Beat One Large Model with Multiple Small 
 
 Reducing the squad to a single agent removed only **half** the waste.
 The planner kept splitting one problem into five — until we rewrote the instruction it reads.
+And when it finally stopped splitting, **the runtime sent the problem again anyway.**
 
 | Configuration | Agents | Tasks the planner created, per run |
 |---|---:|---|
@@ -23,9 +24,21 @@ The planner kept splitting one problem into five — until we rewrote the instru
 
 Same model. Same problem. Only the wording of the one-shot prompt changed.
 
-**Task splitting is what costs money.** Every extra task re-sends the entire problem and is
-billed again. In our traces, split runs averaged **5,985 tokens** against **1,444** for
-single-task runs.
+**Task splitting costs money — but stopping it turned out to cost money too.**
+In our traces, split runs averaged **5,985 tokens** against **1,444** for single-task runs.
+So we forbade splitting. The scored run then revealed the other half of the story:
+
+```
+planner replied but produced no tasks, so the request was not decomposed.
+Each agent was given the whole request instead.
+```
+
+The planner obeyed us and produced nothing. The runtime fell back and **handed the entire
+problem to the solver a second time**. One task, two full copies of the input.
+
+That is why our input is **6,218 tokens per request against 2,625** for the team behind us,
+while our *output* is only 70 % of theirs. **The surprise was not verbose output. It was
+duplicated input.**
 
 ---
 
@@ -38,13 +51,15 @@ One decision moves all three.
 
 Public leaderboard, at the time of writing — every scored team, without exception:
 
-| Team | Score | Total tokens | Requests / item |
-|---|---:|---:|---:|
-| TheresNoFree | 0.403 | 1,334,513 | 1.9 |
-| LimitedBeanNoodle | 0.253 | 2,479,486 | — |
-| CouchPotato | 0.186 | 3,381,586 | 3.7 |
-| MakeTheWorldBetter | 0.170 | 5,381,381 | 10.0 |
-| **MISHULTA (ours)** | *queued* | — | **1.0** |
+| Team | Score | Total tokens | Input / request | Requests / item |
+|---|---:|---:|---:|---:|
+| **MISHULTA (ours)** | **0.426** | 2,529,549 | **6,218** | **2.22** |
+| TheresNoFree | 0.403 | 1,334,513 | 2,625 | 1.90 |
+| CouchPotato | 0.254 | 3,609,752 | — | 4.31 |
+| LimitedBeanNoodle | 0.253 | 2,479,486 | — | — |
+| MakeTheWorldBetter | 0.170 | 5,381,381 | — | 10.0 |
+
+We finished **first on the benchmark** — and second on tokens. Both facts matter below.
 
 The team at the bottom ran **the same single model we did** (`gpt-oss-120b`) and called it
 **ten times per item**. It scored **2.6 %** on coding. That number reads less like "solved it
@@ -81,22 +96,25 @@ about **letting a finished answer leave the building**.
 
 ---
 
-## Benchmark, verified rather than assumed
+## Benchmark: what we predicted, and what actually happened
 
-Coding is half the weight, so we did not trust format checks. We ran the **official
-SWE-bench Docker harness** on all 13 practice instances.
+We predicted **0.707**. We scored **0.426** — first place, and a bad prediction.
 
-| | Result |
-|---|---|
-| SWE-bench Lite | **6 / 13** resolved (46.2 %) |
-| LiveCodeBench | **7 / 7** |
-| Coding track | **13 / 20 = 65 %** |
-| Math (59 items) | 76.3 % |
-| Generic (42 items) | 76.2 % |
+| Track | practice | **hidden** | drop |
+|---|---:|---:|---:|
+| coding | 65 % | **21.1 %** | **−43.9 pp** |
+| math | 76.3 % | 53.8 % | −22.5 pp |
+| generic | 76.2 % | **74.5 %** | **−1.7 pp** |
 
-One instance is unwinnable by design: `pydata__xarray-4493`. The official fix edits
+Only generic held. Estimating 38 hidden coding items from 20 practice items was not sound, and
+we are recording that rather than quietly restating the number that survived.
+
+The verification itself was still worth it — we ran the **official SWE-bench Docker harness** on
+all 13 practice instances (6/13 resolved) instead of trusting format checks. It told us what
+practice looked like. It did not tell us what hidden looked like.
+
+One practice instance is unwinnable by design: `pydata__xarray-4493`. The official fix edits
 `xarray/core/variable.py`, and that path **never appears anywhere in the provided context**.
-The model had to reconstruct code it was never shown.
 
 ### A trap worth reporting
 
