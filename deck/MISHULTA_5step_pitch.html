@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MISHULTA — We measured our way to one agent</title>
+<style>
+:root{
+  --ink:#0f1720;--sub:#405064;--muted:#718096;--line:#dfe6ee;--soft:#f4f7fa;
+  --blue:#2563eb;--green:#15803d;--green-bg:#eefbf2;--red:#dc2626;--amber:#b45309;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Pretendard","Apple SD Gothic Neo",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;background:#e9eef4;color:var(--ink);font-family:var(--sans)}
+body{display:grid;place-items:center;overflow:hidden}
+.stage{position:relative;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);background:#fff;overflow:hidden;box-shadow:0 18px 70px #25324833}
+.slide{position:absolute;inset:0;padding:5.3% 6%;display:none;flex-direction:column;background:#fff;overflow:hidden}
+.slide.active{display:flex}
+.kicker{font:700 clamp(10px,1.18vw,17px)/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:2.1%}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,5.15vw,74px);line-height:1.03;letter-spacing:-.045em;max-width:92%}
+h2{font-size:clamp(27px,3.45vw,50px);line-height:1.08;letter-spacing:-.035em;max-width:94%;margin-bottom:2.6%}
+.lead{font-size:clamp(15px,1.85vw,27px);line-height:1.45;color:var(--sub);max-width:91%;margin-top:2.2%}
+.small{font-size:clamp(11px,1.05vw,15px);line-height:1.45;color:var(--muted)}
+.mono{font-family:var(--mono)}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:2.1%;margin-top:4.2%;border-top:2px solid var(--ink);padding-top:2.3%}
+.moment b{display:block;font:800 clamp(21px,2.8vw,40px)/1 var(--sans);letter-spacing:-.04em}
+.moment span{display:block;margin-top:7px;font-size:clamp(11px,1.12vw,16px);line-height:1.35;color:var(--sub)}
+.moment time{display:block;margin-top:8px;font:700 clamp(9px,.9vw,13px)/1 var(--mono);color:var(--blue)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3.3%;min-height:0;flex:1}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:3.1%;min-height:0}
+.panel h3{font-size:clamp(16px,1.65vw,24px);margin:0 0 3%;letter-spacing:-.02em}
+.flow{font:700 clamp(13px,1.5vw,22px)/1.6 var(--mono);color:#243244}
+.flow .dead{color:var(--red)}
+.verdict{margin-top:3%;padding:2.4% 2.8%;border-left:5px solid var(--red);background:#fff4f4;font-size:clamp(13px,1.42vw,21px);line-height:1.45;color:#4b2830}
+.survived{margin-top:3%;padding:2.4% 2.8%;border-left:5px solid var(--green);background:var(--green-bg);font-size:clamp(13px,1.42vw,21px);line-height:1.45;color:#23412d}
+table{width:100%;border-collapse:collapse;font-size:clamp(11px,1.23vw,18px);line-height:1.25}
+th,td{padding:1.7% 1.4%;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font:700 clamp(9px,.93vw,13px)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num,th.num{text-align:right;font-family:var(--mono)}tr.good{background:var(--green-bg)}
+.metric{font:800 clamp(28px,3.65vw,53px)/1 var(--sans);letter-spacing:-.04em}
+.caption{margin-top:7px;font-size:clamp(10px,1vw,14px);line-height:1.35;color:var(--muted)}
+.evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;margin-top:2.8%}
+.evidence>div{padding:2.5%;border-top:3px solid var(--blue);background:var(--soft)}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2.5%;margin-top:2.5%}
+.route .arrow{font-size:clamp(28px,4vw,58px);color:var(--blue)}
+.route-card{padding:3%;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.route-card strong{display:block;font-size:clamp(17px,2vw,29px);margin-bottom:8px}
+.candidate-table td:first-child{font-weight:750}.candidate-table tr:last-child{background:var(--green-bg);color:var(--green)}
+.mapping{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.4%;align-items:start}
+.roles{display:grid;gap:8px}
+.role{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:clamp(11px,1.18vw,17px);line-height:1.35}
+.role b{font-family:var(--mono);color:var(--blue)}
+.one{background:#0f1720;color:#f8fafc;border-radius:18px;padding:5%;min-height:100%}
+.one h3{font-size:clamp(23px,2.7vw,39px);margin:0 0 5%}
+.one ul{margin:0;padding-left:1.2em;font-size:clamp(13px,1.38vw,20px);line-height:1.55}
+.one li{margin:2% 0}
+.result-grid{display:grid;grid-template-columns:1.16fr .84fr;gap:3%;flex:1;min-height:0}
+.score{font:850 clamp(68px,10vw,144px)/.9 var(--sans);letter-spacing:-.065em;color:var(--green)}
+.rank{font:800 clamp(20px,2.3vw,33px)/1.1 var(--sans);margin-top:2.5%}
+.clock{display:grid;gap:0;margin-top:3%}.tick{display:grid;grid-template-columns:112px 1fr;gap:18px;padding:10px 0;border-bottom:1px solid var(--line);font-size:clamp(11px,1.13vw,16px)}
+.tick time{font:700 clamp(10px,1vw,14px)/1.2 var(--mono);color:var(--blue)}
+.result-grid table th,.result-grid table td{padding:1.15% 1%}
+.closing{margin-top:1.5%;font-size:clamp(16px,1.82vw,26px);line-height:1.3;font-weight:750;max-width:94%}
+.footer{position:absolute;left:6%;right:6%;bottom:3.5%;display:flex;justify-content:space-between;gap:16px;font-size:clamp(8px,.83vw,12px);color:#8b98a8;border-top:1px solid var(--line);padding-top:1.1%}
+.footer span:last-child{font-family:var(--mono)}
+.progress{position:fixed;z-index:20;left:0;top:0;height:4px;background:var(--blue);width:0;transition:width .2s}
+.controls{position:fixed;z-index:20;right:18px;bottom:16px;display:flex;gap:8px;align-items:center}
+.controls button{appearance:none;border:1px solid #cbd5e1;background:#ffffffec;color:#182230;border-radius:9px;padding:8px 12px;font:700 13px/1 var(--sans);cursor:pointer;box-shadow:0 5px 18px #1720331a}
+.controls button:hover,.controls button:focus-visible{border-color:var(--blue);outline:2px solid #2563eb33}
+.counter{font:700 12px/1 var(--mono);color:#59677a;background:#ffffffdd;padding:8px 10px;border-radius:9px}
+.overlay{position:fixed;z-index:30;inset:0;background:#0f1720f2;color:#eef2f7;display:none;padding:5vh 7vw;overflow:auto}
+.overlay.open{display:block}.overlay h3{font-size:28px;margin:0 0 18px}.overlay p,.overlay li{font-size:16px;line-height:1.65;max-width:1000px}.overlay code{color:#93c5fd}
+.notes{display:none}.hint{display:none}
+section[data-title="C — Tournament"] .lead{font-size:clamp(14px,1.55vw,22px);margin-top:1.8%}
+@media(max-width:720px){.hint{display:none}.controls{right:8px;bottom:8px}.controls button{padding:7px 9px}.slide{padding:5%}.footer{left:5%;right:5%}.role{grid-template-columns:92px 1fr}.timeline{gap:1.2%}}
+@media print{
+  @page{size:13.333in 7.5in;margin:0}
+  html,body{display:block;width:auto;height:auto;background:#fff;overflow:visible}
+  .stage{width:1280px;height:auto;box-shadow:none;overflow:visible}
+  .slide,.slide.active{position:relative;display:flex;width:1280px;height:720px;page-break-after:always}
+  .controls,.progress,.hint,.overlay{display:none!important}
+}
+.slide:last-child{page-break-after:auto !important;break-after:auto !important}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="stage" id="stage" aria-live="polite">
+
+<section class="slide active" data-title="Opening" aria-label="Slide 1 of 6">
+  <div class="kicker">JunctionX Korea 2026 × Lablup · Team MISHULTA</div>
+  <h1>We measured our way<br>to one agent.</h1>
+  <p class="lead">Seven roles became one execution policy—not because simplicity sounded better, but because every handoff had to earn its cost.</p>
+  <div class="timeline" aria-label="Corrected KST build timeline">
+    <div class="moment"><b>A · 7</b><span>Consensus squad</span><time>08/22 01:03 KST</time></div>
+    <div class="moment"><b>B · 3</b><span>Routing squad</span><time>08/22 06:23 KST</time></div>
+    <div class="moment"><b>C · 5</b><span>Candidate workspaces</span><time>08/22 10:04 KST</time></div>
+    <div class="moment"><b class="green">Final · 1</b><span>Integrated Solo-gpt</span><time>08/22 21:30 KST</time></div>
+  </div>
+  <div class="footer"><span>All timestamps corrected from UTC to KST</span><span>1 / 6</span></div>
+  <aside class="notes">오프닝: 우리는 처음부터 1명을 믿지 않았습니다. 조직을 만들고, 실제 trace에서 각 handoff가 값을 하는지 확인한 뒤 기능만 한 명 안에 남겼습니다.</aside>
+</section>
+
+<section class="slide" data-title="A — Consensus" aria-label="Slide 2 of 6">
+  <div class="kicker">A · Thesis — Consensus buys accuracy</div>
+  <h2>Seven agents cost more.<br>They did not buy a better answer.</h2>
+  <div class="cols">
+    <div>
+      <div class="panel">
+        <h3>Referee Squad v1 · 01:03 KST</h3>
+        <div class="flow">Planner → 3 Solvers → Verifier → Referee → <span class="dead">Arbiter</span></div>
+        <div class="small" style="margin-top:14px">Hypothesis: cheap consensus first; expensive escalation only when answers disagree.</div>
+      </div>
+      <div class="verdict"><b>Refutation:</b> agreement was informative, but buying the signal cost more than asking gpt-oss once.</div>
+      <div class="survived"><b>What survived:</b> verification, stopping rules, and always emitting a valid answer.</div>
+    </div>
+    <div class="panel">
+      <table aria-label="Consensus test results">
+        <thead><tr><th>Test</th><th class="num">Accuracy</th><th class="num">Weighted tokens/item</th></tr></thead>
+        <tbody>
+          <tr><td>Qwen single</td><td class="num">52.5%</td><td class="num">1,747</td></tr>
+          <tr><td>Qwen ×3 vote</td><td class="num red">45.8%</td><td class="num red">5,151</td></tr>
+          <tr class="good"><td>gpt-oss direct</td><td class="num">76.3%</td><td class="num">4,981</td></tr>
+          <tr><td>Vote gate + escalation</td><td class="num">76.3%</td><td class="num red">8,022</td></tr>
+          <tr><td>EXAONE arbiter</td><td class="num">54.2%</td><td class="num red">19,960</td></tr>
+        </tbody>
+      </table>
+      <div class="caption">Direct-model practice tests, 03:24–09:57 KST. Majority-vote difference was not significant (McNemar p=0.344); the cost increase was observed.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Sources: RESULTS.md · Referee v1 server-normalized config</span><span>2 / 6</span></div>
+  <aside class="notes">A안은 정교했지만 두 전제가 깨졌습니다. 다수결은 세 배 토큰에도 개선이 없었고, EXAONE은 비싼 최종 심판이 아니라 가장 비효율적인 선택이었습니다.</aside>
+</section>
+
+<section class="slide" data-title="B — Routing" aria-label="Slide 3 of 6">
+  <div class="kicker">B · Antithesis — Keep only routing</div>
+  <h2>The model routing was right.<br>The orchestrator did not obey it.</h2>
+  <div class="route">
+    <div class="route-card"><strong>Direct benchmark</strong><div class="small">Math → gpt-oss<br>Generic → Qwen<br>Coding → gpt-oss</div></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="route-card"><strong>Referee Squad v2 · 06:23</strong><div class="small">Qwen Planner<br>gpt Heavy Solver<br>Qwen Light Solver</div></div>
+  </div>
+  <div class="evidence">
+    <div><div class="metric red">2 tasks</div><div class="caption">Router-3 split a simple math request into two waves.</div></div>
+    <div><div class="metric red">Role flip</div><div class="caption">Heavy and Light assignments were not reliably preserved.</div></div>
+    <div><div class="metric red">Full replay</div><div class="caption">Every extra task could resend the entire problem context.</div></div>
+  </div>
+  <div class="survived"><b>Synthesis:</b> we removed model routing but kept <b>policy routing</b>—separate Math, Generic, and Coding one-shot prompts.</div>
+  <div class="footer"><span>Sources: candidate_squad_v2.json · C01 events.jsonl</span><span>3 / 6</span></div>
+  <aside class="notes">B안은 direct API에서는 논리적이었습니다. 그러나 Squad E2E에서는 Planner가 task를 늘리고 역할을 바꿨습니다. 모델 라우팅은 버렸지만 트랙별 정책은 남겼습니다.</aside>
+</section>
+
+<section class="slide" data-title="C — Tournament" aria-label="Slide 4 of 6">
+  <div class="kicker">C · Experiment — Stop debating, run the candidates</div>
+  <h2>Five workspaces exposed<br>where coordination became waste.</h2>
+  <table class="candidate-table" aria-label="Five squad candidates and observed task counts">
+    <thead><tr><th>Candidate</th><th class="num">Agents</th><th>Hypothesis</th><th class="num">Observed tasks</th></tr></thead>
+    <tbody>
+      <tr><td>C01 Router-3</td><td class="num">3</td><td>Track routing</td><td class="num red">2</td></tr>
+      <tr><td>C02 Specialist-4</td><td class="num">4</td><td>Use every specialist</td><td class="num red">1 Math / 4 Generic</td></tr>
+      <tr><td>C03 Universal-Heavy-2</td><td class="num">2</td><td>Cheap planner, strong worker</td><td class="num red">3</td></tr>
+      <tr><td>C04 Universal-Light-2</td><td class="num">2</td><td>Lowest-cost baseline</td><td class="num">No complete E2E</td></tr>
+      <tr><td>C05 Planner-Only-Heavy</td><td class="num">1</td><td>Plan and solve in one agent</td><td class="num">1, repeatedly</td></tr>
+    </tbody>
+  </table>
+  <p class="lead"><b>Created together at 10:04 KST; executed sequentially from 11:51–14:05.</b> More available roles encouraged the planner to invent work. C05 removed the routing failure surface.</p>
+  <div class="footer"><span>Evidence: actual AI:GO GUI traces, not direct API calls</span><span>4 / 6</span></div>
+  <aside class="notes">후보들은 동시에 실행한 것이 아니라 같은 시각에 생성하고 순차 비교했습니다. 이 슬라이드는 기존 시간·인과 과장을 교정한 버전입니다.</aside>
+</section>
+
+<section class="slide" data-title="Final — Integrated" aria-label="Slide 5 of 6">
+  <div class="kicker">Final · Aufhebung — Keep the functions, remove the handoffs</div>
+  <h2>We did not delete the squad.<br>We compiled it into one policy.</h2>
+  <div class="mapping">
+    <div class="roles" aria-label="Roles compressed into one agent">
+      <div class="role"><b>Planner</b><span>Choose one approach once.</span></div>
+      <div class="role"><b>Solvers</b><span>Try a second route only when verification needs it.</span></div>
+      <div class="role"><b>Verifier</b><span>Recheck decisive arithmetic or regression risk.</span></div>
+      <div class="role"><b>Referee</b><span>Bank an answer early; stop when evidence is enough.</span></div>
+      <div class="role"><b>Arbiter</b><span class="red">Removed—EXAONE did not earn escalation.</span></div>
+      <div class="role"><b>Router</b><span>Replaced by track-specific prompt policies.</span></div>
+    </div>
+    <div class="one">
+      <h3>Integrated Solo-gpt</h3>
+      <ul>
+        <li><b>1 agent · 1 model</b> — gpt-oss-120b</li>
+        <li><b>Math:</b> bank a candidate before the budget runs out</li>
+        <li><b>Generic:</b> options first, eliminate, challenge once</li>
+        <li><b>Coding:</b> classify repair vs new program; exact patch contract</li>
+        <li><b>Tools 0 · memory off</b></li>
+      </ul>
+      <div class="small" style="color:#aab7c7;margin-top:7%">Frozen Docker regrade 19:45 KST · Submitted once 21:30 KST</div>
+    </div>
+  </div>
+  <div class="footer"><span>One agent was the synthesis, not the starting belief</span><span>5 / 6</span></div>
+  <aside class="notes">최종 1인은 단순화가 아니라 기능 압축입니다. Planner, Solver, Verifier, Referee의 기능은 남기고, 비용을 증명하지 못한 handoff만 제거했습니다.</aside>
+</section>
+
+<section class="slide" data-title="Result" aria-label="Slide 6 of 6">
+  <div class="kicker">Result · One submission, including what we got wrong</div>
+  <h2>0.426. First place.<br>And a prediction that failed.</h2>
+  <div class="result-grid">
+    <div>
+      <div class="score">0.426</div>
+      <div class="rank">Benchmark #1 · one submission</div>
+      <table style="margin-top:5%" aria-label="Practice to hidden accuracy comparison">
+        <thead><tr><th>Track</th><th class="num">Practice</th><th class="num">Hidden</th><th class="num">Drop</th></tr></thead>
+        <tbody>
+          <tr><td>Coding</td><td class="num">65.0%</td><td class="num">21.1%</td><td class="num red">−43.9 pp</td></tr>
+          <tr><td>Math</td><td class="num">76.3%</td><td class="num">53.8%</td><td class="num amber">−22.5 pp</td></tr>
+          <tr class="good"><td>Generic</td><td class="num">76.2%</td><td class="num">74.5%</td><td class="num">−1.7 pp</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>Leaderboard clock · KST</h3>
+        <div class="clock">
+          <div class="tick"><time>20:59</time><span>First public score: TheresNoFree 0.403</span></div>
+          <div class="tick"><time>21:30</time><span>MISHULTA submitted once</span></div>
+          <div class="tick"><time>00:49</time><span>MISHULTA posted 0.426</span></div>
+          <div class="tick"><time>10:03</time><span>13 teams · 28 runs; MISHULTA still #1</span></div>
+        </div>
+      </div>
+      <div class="survived" style="margin-top:4%"><b>Public convergence:</b> top runs used different model mixes, but clustered near two calls per item. This is correlation—not proof of copied design.</div>
+    </div>
+  </div>
+  <p class="closing">Measure <span class="green">tasks per item</span>, not agent count. Preserve failed candidates—the trace is where the transferable lesson lives.</p>
+  <div class="footer"><span>Snapshot: public leaderboard through 2026-08-23 10:03 KST · Press S for sources</span><span>6 / 6</span></div>
+  <aside class="notes">클로징: 우리는 1위를 보여주되 0.707 예측 실패도 숨기지 않습니다. Generic은 일반화됐고 Coding은 무너졌습니다. 공유할 가치는 정답보다 실패 경로와 trace입니다.</aside>
+</section>
+
+</main>
+
+<div class="hint">← → navigate · N notes · S sources · F fullscreen · P print</div>
+<nav class="controls" aria-label="Slide controls">
+  <button id="prev" type="button" aria-label="Previous slide">←</button>
+  <span class="counter" id="counter">1 / 6</span>
+  <button id="next" type="button" aria-label="Next slide">→</button>
+</nav>
+
+<div class="overlay" id="notesOverlay" role="dialog" aria-modal="true" aria-label="Presenter notes">
+  <h3>Presenter notes</h3><p id="notesText"></p><p class="small">Press N or Escape to close.</p>
+</div>
+<div class="overlay" id="sourcesOverlay" role="dialog" aria-modal="true" aria-label="Sources">
+  <h3>Evidence sources</h3>
+  <ul>
+    <li><code>results_from_cos/RESULTS.md</code> — direct-model Math, Generic, Coding sweeps and token accounting.</li>
+    <li><code>inbox/specs/squad_referee_v1.SERVER_NORMALIZED.json</code> — 7-agent A configuration, created 2026-08-21 16:03 UTC.</li>
+    <li><code>results_from_cos/candidate_squad_v2.json</code> — 3-agent B configuration, created 2026-08-21 21:23 UTC.</li>
+    <li><code>experiments/squad-tournament/gui_workspaces/</code> — C01–C05 workspaces, created 2026-08-22 01:04 UTC.</li>
+    <li><code>experiments/squad-tournament/runs/gui/*/logs/events.jsonl</code> — actual AI:GO task and wave traces.</li>
+    <li><code>experiments/squad-tournament/swebench/FINAL_13_OF_13.md</code> — official Docker results.</li>
+    <li><code>experiments/squad-tournament/SHARED_LOG.md</code> — corrections, failed hypotheses, and frozen-candidate record.</li>
+    <li><code>FROZEN_2026-08-22/portal_SUBMIT_2026-08-22.txt</code> — one submitted run.</li>
+    <li><code>submission.jxc.events.lablup.ai:8444/leaderboard</code> — public posting times and run metrics.</li>
+  </ul>
+  <p>Evidence limits: the exact Discord API-key delivery message was not preserved; 03:24:42 KST is the local credential-file creation time. Competitor posting times do not reveal their private design or experiment start time.</p>
+  <p class="small">Press S or Escape to close.</p>
+</div>
+
+<script>
+(() => {
+  const slides=[...document.querySelectorAll('.slide')];
+  const counter=document.getElementById('counter');
+  const progress=document.getElementById('progress');
+  const notesOverlay=document.getElementById('notesOverlay');
+  const sourcesOverlay=document.getElementById('sourcesOverlay');
+  let index=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1),10)||1)-1));
+  let touchX=0;
+  function show(next){
+    index=(next+slides.length)%slides.length;
+    slides.forEach((s,i)=>{s.classList.toggle('active',i===index);s.setAttribute('aria-hidden',i===index?'false':'true')});
+    counter.textContent=`${index+1} / ${slides.length}`;
+    progress.style.width=`${((index+1)/slides.length)*100}%`;
+    location.hash=String(index+1);
+    document.title=`${index+1}/${slides.length} · ${slides[index].dataset.title} · MISHULTA`;
+  }
+  function toggle(overlay){overlay.classList.toggle('open')}
+  document.getElementById('prev').addEventListener('click',()=>show(index-1));
+  document.getElementById('next').addEventListener('click',()=>show(index+1));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){notesOverlay.classList.remove('open');sourcesOverlay.classList.remove('open');return}
+    if(notesOverlay.classList.contains('open')||sourcesOverlay.classList.contains('open'))return;
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}
+    else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+    else if(e.key.toLowerCase()==='f')document.documentElement.requestFullscreen?.();
+    else if(e.key.toLowerCase()==='p')window.print();
+    else if(e.key.toLowerCase()==='s')toggle(sourcesOverlay);
+    else if(e.key.toLowerCase()==='n'){
+      document.getElementById('notesText').textContent=slides[index].querySelector('.notes')?.textContent.trim()||'No notes.';
+      toggle(notesOverlay);
+    }
+  });
+  document.getElementById('stage').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+  document.getElementById('stage').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>55)show(index+(d<0?1:-1))},{passive:true});
+  window.addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(n&&n-1!==index)show(n-1)});
+  show(index);
+})();
+</script>
+</body>
+</html>
