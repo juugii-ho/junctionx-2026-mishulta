@@ -85,6 +85,33 @@ footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:#
 <p class="sub">채점 결과 <span class="solo">1위 · 0.426</span>. 같은 문제를 다른 구성에 넣은 로그가 이유를 말한다 — <span class="k">1명으로 만들어도 지시가 나쁘면 5개로 쪼개고, 쪼개지 말라고 하면 런타임이 문제를 다시 보낸다.</span></p>
 <p class="en">Ranked #1 with one agent — but one agent did not mean one model call. The surprise was not verbose output; it was duplicated input.</p>
 
+<div class="panel" style="border-color:#2c4a6e;background:#101a28">
+  <div style="font:600 13px/1 ui-monospace,monospace;color:#60a5fa;letter-spacing:.12em;margin-bottom:12px">
+    WHAT YOU ARE LOOKING AT · 이 화면은 무엇인가</div>
+  <div style="font-size:17px;line-height:1.62">
+    <b>AI:GO 에이전트 스쿼드의 실행 로그(<span class="mono">events.jsonl</span>)를 시각화한 것입니다.</b>
+    같은 문제를 <b>7명 · 4명 · 3명 · 2명 · 1명</b>의 서로 다른 스쿼드에 넣고 돌린 실제 기록이며,
+    <b>계획 단계에서 어디가 갈라지는지</b>와 <b>그 갈라짐이 토큰을 얼마나 쓰는지</b>를 보여줍니다.<br>
+    <span style="color:#8b98a9;font-size:15px">A visualization of real AI:GO squad execution traces — the same problem run through
+    five squad configurations, showing where their plans diverge and what that divergence costs in tokens.</span>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <div class="card"><div class="v" style="font-size:30px">§1–2</div>
+      <div class="l">같은 요청, 다른 구성 — <b>나란히 재생</b>하고 작업 분해를 비교</div></div>
+    <div class="card"><div class="v" style="font-size:30px">§3–4</div>
+      <div class="l">분해가 <b>토큰을 만든다</b> · 프롬프트 한 줄이 분해를 만든다</div></div>
+    <div class="card"><div class="v" style="font-size:30px">§5</div>
+      <div class="l">화면의 모든 수치가 나온 <b>원본 이벤트 스트림</b></div></div>
+    <div class="card"><div class="v" style="font-size:30px">§6</div>
+      <div class="l">공개 리더보드 <b>실측 대조</b></div></div>
+  </div>
+  <div class="note" style="margin-top:14px">
+    결론 한 줄 — <b class="solo">에이전트를 1명으로 줄이는 것만으론 부족했다.</b>
+    지시를 바꾸기 전까지 플래너는 문제를 5개로 쪼갰고, 쪼개지 말라고 하자 런타임이 문제를 두 번 보냈다.
+    <b>우리는 이 상태로 벤치마크 1위(0.426)를 받았다.</b>
+  </div>
+</div>
+
 <div class="panel grid kpis" id="kpis"></div>
 
 <h2>1. 같은 요청, 다른 구성 — 나란히 재생</h2>
