@@ -19,6 +19,9 @@ RUNS = [
   "score": 0.426,
   "subs": 1,
   "cum": 2529549,
+  "runs": [
+   2529549
+  ],
   "coding": 21.1,
   "math": 53.8,
   "generic": 74.5,
@@ -37,11 +40,42 @@ RUNS = [
   "sec": 678
  },
  {
+  "team": "LimitedBeanNoodle",
+  "us": False,
+  "score": 0.406,
+  "subs": 3,
+  "cum": 8329497,
+  "runs": [
+   2479486,
+   3082351,
+   2767660
+  ],
+  "coding": 15.8,
+  "math": 53.8,
+  "generic": 77.0,
+  "graded": [
+   37,
+   11,
+   96
+  ],
+  "items": [
+   38,
+   13,
+   96
+  ],
+  "tin": 2206728,
+  "tout": 560932,
+  "sec": 774
+ },
+ {
   "team": "TheresNoFree",
   "us": False,
   "score": 0.403,
   "subs": 1,
   "cum": 1334513,
+  "runs": [
+   1334513
+  ],
   "coding": 26.3,
   "math": 38.5,
   "generic": 70.2,
@@ -65,6 +99,9 @@ RUNS = [
   "score": 0.393,
   "subs": 1,
   "cum": 1764881,
+  "runs": [
+   1764881
+  ],
   "coding": 21.1,
   "math": 46.2,
   "generic": 68.9,
@@ -88,6 +125,14 @@ RUNS = [
   "score": 0.373,
   "subs": 6,
   "cum": 19705925,
+  "runs": [
+   5368480,
+   3381586,
+   3609752,
+   2858287,
+   2224813,
+   2263007
+  ],
   "coding": 18.4,
   "math": 53.8,
   "generic": 58.6,
@@ -111,6 +156,10 @@ RUNS = [
   "score": 0.371,
   "subs": 2,
   "cum": 5475811,
+  "runs": [
+   2995957,
+   2479854
+  ],
   "coding": 18.4,
   "math": 46.2,
   "generic": 65.3,
@@ -134,6 +183,9 @@ RUNS = [
   "score": 0.35,
   "subs": 1,
   "cum": 2269351,
+  "runs": [
+   2269351
+  ],
   "coding": 10.5,
   "math": 46.2,
   "generic": 72.9,
@@ -157,6 +209,10 @@ RUNS = [
   "score": 0.313,
   "subs": 2,
   "cum": 7390712,
+  "runs": [
+   3767913,
+   3622799
+  ],
   "coding": 21.1,
   "math": 38.5,
   "generic": 44.6,
@@ -175,34 +231,17 @@ RUNS = [
   "sec": 1490
  },
  {
-  "team": "LimitedBeanNoodle",
-  "us": False,
-  "score": 0.296,
-  "subs": 2,
-  "cum": 5561837,
-  "coding": 21.1,
-  "math": 46.2,
-  "generic": 30.1,
-  "graded": [
-   37,
-   13,
-   34
-  ],
-  "items": [
-   38,
-   13,
-   96
-  ],
-  "tin": 1903769,
-  "tout": 1178582,
-  "sec": 4870
- },
- {
   "team": "MakeTheWorldBetter",
   "us": False,
   "score": 0.236,
   "subs": 4,
   "cum": 18383913,
+  "runs": [
+   4847568,
+   5381381,
+   3326657,
+   4828307
+  ],
   "coding": 2.6,
   "math": 61.5,
   "generic": 27.5,
@@ -226,6 +265,9 @@ RUNS = [
   "score": 0.142,
   "subs": 1,
   "cum": 5013416,
+  "runs": [
+   5013416
+  ],
   "coding": 0.0,
   "math": 30.8,
   "generic": 26.0,
@@ -249,6 +291,9 @@ RUNS = [
   "score": 0.092,
   "subs": 1,
   "cum": 6143747,
+  "runs": [
+   6143747
+  ],
   "coding": 5.3,
   "math": 7.7,
   "generic": 18.8,
@@ -327,8 +372,16 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:#
 <div class="panel" id="c-scatter"></div>
 
 <h2>5. ★ 누적 토큰 — 규정은 "모든 제출 비용 합산"이다</h2>
-<p class="sub">재제출한 팀은 이전 제출분까지 전부 더해진다. <span class="k">우리는 1회 제출이다.</span></p>
-<div class="panel" id="c-cum"></div>
+<p class="sub">막대 한 칸이 제출 1회다. <span class="k">재제출한 팀은 이전 제출분까지 전부 더해진다 — 우리는 한 칸뿐이다.</span></p>
+<div class="panel">
+  <div class="legend">
+    <span><i style="background:#60a5fa"></i>1회 제출</span>
+    <span><i style="background:#7f1d1d"></i>재제출 1차</span>
+    <span><i style="background:#dc2626"></i>2·3차</span>
+    <span><i style="background:#fca5a5"></i>이후</span>
+    <span style="color:#4ade80"><i style="background:#22c55e"></i>우리</span>
+  </div>
+  <div id="c-cum"></div></div>
 
 <h2>6. 토큰 효율 — 백만 누적토큰당 점수</h2>
 <div class="panel" id="c-eff"></div>
@@ -342,14 +395,10 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:#
   <div id="c-io"></div>
 </div>
 
-<h2>8. 제출 횟수</h2>
-<p class="sub">붉은색이 재제출한 팀이다. 매 제출의 토큰이 누적된다.</p>
-<div class="panel" id="c-req"></div>
-
-<h2>9. 실행 시간</h2>
+<h2>8. 실행 시간</h2>
 <div class="panel" id="c-time"></div>
 
-<h2>10. 채점 완료율</h2>
+<h2>9. 채점 완료율</h2>
 <p class="sub">graded / items. 100%가 아니면 <span class="k">답이 채점 불가 형식으로 나온 것</span>이다.</p>
 <div class="panel" id="c-graded"></div>
 
@@ -452,8 +501,29 @@ bars('c-score', R.map(r=>r.score), {max:.46, color:r=>r.us?'#4ade80':'#60a5fa',
 grouped('c-track');
 contrib('c-contrib');
 scatter('c-scatter');
-bars('c-cum', R.map(r=>r.cum), {max:2.1e7, color:(r,v)=>r.us?'#4ade80':(r.subs>1?'#f87171':'#60a5fa'),
-     fmtv:v=>v.toLocaleString()});
+/* 누적 토큰 — 제출 회차마다 색을 달리해 몇 번 냈는지가 막대 안에서 보이게 한다 */
+(function(){
+  const maxC = Math.max(...R.map(r=>r.cum)) * 1.02;
+  const OUR = ['#166534','#22c55e','#4ade80','#86efac','#bbf7d0','#dcfce7'];
+  const THEM= ['#7f1d1d','#b91c1c','#dc2626','#f87171','#fca5a5','#fecaca'];
+  const SOLO= '#60a5fa';
+  const h = R.length*(BH+GAP)+10;
+  let s = `<svg viewBox="0 0 ${W} ${h}">`;
+  R.forEach((r,i)=>{
+    const y=i*(BH+GAP)+4; let x=PAD;
+    const pal = r.us ? OUR : (r.subs>1 ? THEM : null);
+    r.runs.forEach((tok,j)=>{
+      const w = tok/maxC*(W-PAD-130);
+      const c = pal ? pal[Math.min(j,pal.length-1)] : SOLO;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${BH}" fill="${c}"/>`;
+      if(w>44) s += `<text class="val" x="${x+w/2}" y="${y+18}" text-anchor="middle" fill="#0b0e14">${(tok/1e6).toFixed(2)}M</text>`;
+      x += w;
+    });
+    s += `<text class="lbl" x="0" y="${y+18}">${esc(r.team)}</text>`;
+    s += `<text class="val" x="${x+10}" y="${y+18}" fill="${r.us?'#4ade80':'#8b98a9'}">${r.cum.toLocaleString()}${r.subs>1?' · '+r.subs+'회':''}</text>`;
+  });
+  document.getElementById('c-cum').innerHTML = s+'</svg>';
+})();
 bars('c-eff', R.map(r=>r.score/(r.cum/1e6)), {max:.32,
      color:r=>r.us?'#4ade80':'#60a5fa', fmtv:v=>v.toFixed(3)});
 
@@ -472,8 +542,6 @@ bars('c-eff', R.map(r=>r.score/(r.cum/1e6)), {max:.32,
   document.getElementById('c-io').innerHTML=s+'</svg>';
 })();
 
-bars('c-req', R.map(r=>r.subs), {max:6.2, color:(r,v)=>v>1?'#f87171':(r.us?'#4ade80':'#60a5fa'),
-     fmtv:v=>v+'회'});
 bars('c-time', R.map(r=>r.sec), {max:2500, color:r=>r.us?'#4ade80':'#60a5fa',
      fmtv:mmss});
 bars('c-graded', R.map(r=>r.graded.reduce((a,b)=>a+b,0)/r.items.reduce((a,b)=>a+b,0)*100),
