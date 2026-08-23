@@ -94,6 +94,34 @@ RUNS = [
   "sec": 2434
  },
  {
+  "team": "Sannabi",
+  "us": False,
+  "score": 0.401,
+  "subs": 3,
+  "cum": 8906722,
+  "runs": [
+   2995957,
+   2479854,
+   3430911
+  ],
+  "coding": 13.2,
+  "math": 69.2,
+  "generic": 64.8,
+  "graded": [
+   34,
+   13,
+   96
+  ],
+  "items": [
+   38,
+   13,
+   96
+  ],
+  "tin": 2457546,
+  "tout": 973365,
+  "sec": 1077
+ },
+ {
   "team": "DemoDayCare",
   "us": False,
   "score": 0.393,
@@ -122,22 +150,23 @@ RUNS = [
  {
   "team": "CouchPotato",
   "us": False,
-  "score": 0.373,
-  "subs": 6,
-  "cum": 19705925,
+  "score": 0.379,
+  "subs": 7,
+  "cum": 22116519,
   "runs": [
    5368480,
    3381586,
    3609752,
    2858287,
    2224813,
-   2263007
+   2263007,
+   2410594
   ],
   "coding": 18.4,
   "math": 53.8,
-  "generic": 58.6,
+  "generic": 61.0,
   "graded": [
-   37,
+   35,
    11,
    95
   ],
@@ -146,36 +175,9 @@ RUNS = [
    13,
    96
   ],
-  "tin": 1742949,
-  "tout": 520058,
-  "sec": 675
- },
- {
-  "team": "Sannabi",
-  "us": False,
-  "score": 0.371,
-  "subs": 2,
-  "cum": 5475811,
-  "runs": [
-   2995957,
-   2479854
-  ],
-  "coding": 18.4,
-  "math": 46.2,
-  "generic": 65.3,
-  "graded": [
-   38,
-   11,
-   88
-  ],
-  "items": [
-   38,
-   13,
-   96
-  ],
-  "tin": 1597128,
-  "tout": 882726,
-  "sec": 890
+  "tin": 1853039,
+  "tout": 557555,
+  "sec": 948
  },
  {
   "team": "Noonchcoach",
@@ -202,6 +204,32 @@ RUNS = [
   "tin": 1845542,
   "tout": 423809,
   "sec": 524
+ },
+ {
+  "team": "Matera",
+  "us": False,
+  "score": 0.342,
+  "subs": 1,
+  "cum": 2056956,
+  "runs": [
+   2056956
+  ],
+  "coding": 23.7,
+  "math": 30.8,
+  "generic": 58.9,
+  "graded": [
+   38,
+   13,
+   96
+  ],
+  "items": [
+   38,
+   13,
+   96
+  ],
+  "tin": 1132625,
+  "tout": 924331,
+  "sec": 1625
  },
  {
   "team": "RareSuSi",
@@ -260,12 +288,39 @@ RUNS = [
   "sec": 1246
  },
  {
+  "team": "Sacabambaspis",
+  "us": False,
+  "score": 0.209,
+  "subs": 1,
+  "cum": 3684956,
+  "runs": [
+   3684956
+  ],
+  "coding": 5.3,
+  "math": 46.2,
+  "generic": 26.9,
+  "graded": [
+   37,
+   12,
+   96
+  ],
+  "items": [
+   38,
+   13,
+   96
+  ],
+  "tin": 3043039,
+  "tout": 641917,
+  "sec": 1350
+ },
+ {
   "team": "beaks",
   "us": False,
   "score": 0.142,
-  "subs": 1,
-  "cum": 5013416,
+  "subs": 2,
+  "cum": 10131108,
   "runs": [
+   5117692,
    5013416
   ],
   "coding": 0.0,
@@ -346,7 +401,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:#
 </style>
 <div class="wrap">
 <h1>리더보드 전체 분석</h1>
-<p class="sub">JunctionX Korea 2026 × Lablup · <b>11개 팀 · 22개 run</b> · 포털 실측 (2026-08-23 08:50 KST)</p>
+<p class="sub">JunctionX Korea 2026 × Lablup · <b>13개 팀 · 28개 run</b> · <b>스냅샷 2026-08-23 10:17 KST</b> — 대회 진행 중이라 이 시각 이후 값은 반영돼 있지 않다.</p>
 <p class="sub" style="color:#fbbf24"><b>주의</b> — 5번 "백만 토큰당 점수"는 <b>raw token 기준 추정</b>이다. 공식 토큰효율 점수는 모델별 reference rate 와 캐시 가격을 반영한 <b>normalized cost</b> 이고, 팀마다 모델 구성이 달라(우리 1종 / TheresNoFree 3종) <b>이 표로 공식 효율 순위를 확정할 수 없다.</b></p>
 
 <h2>1. 총점</h2>

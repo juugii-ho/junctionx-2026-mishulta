@@ -158,14 +158,14 @@ To rebuild after adding traces: `python3 visualization/build.py`
 
 ```
 prompts/          the three one-shot prompts, exactly as submitted
-squad/            the submitted .squad.json + SHA256 manifest
+squad/            the submitted .squad.json
 deck/             pitch decks (A: journey, B: comparative)
 visualization/    single-file trace viewer + full leaderboard analysis
 measurements/     the harness used for every number above
 ```
 
 **Everything we submitted is here, unedited.** The prompts and squad definition were held back
-during the contest and published in full at the deadline. `squad/MANIFEST.sha256` verifies that
+during the contest and published in full at the deadline. `MANIFEST.sha256` (repo root) verifies that
 what is here is byte-for-byte what we submitted at 21:30 KST on 2026-08-22.
 
 ## How we got here
