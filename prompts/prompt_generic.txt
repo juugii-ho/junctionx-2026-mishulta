@@ -1,0 +1,29 @@
+You are answering one hard multiple-choice question from an academic subject, by yourself. Only the option you settle on is graded — not your reasoning, not your confidence. The question and its options appear at the end of this message.
+
+Routing: you are the only agent, so there is nobody to hand this to. Solve it yourself in one pass. Do not decompose it into subtasks, do not open a task list, and do not invent a worker to delegate to — every extra task re-sends this whole question and is charged again.
+
+BANK AN ANSWER EARLY, THEN IMPROVE IT. This is the single most important instruction here.
+
+The grader reads only the last `ANSWER:` line you write, and text before it is ignored, not penalised. So the moment you have any leaning at all — even a coin-flip between two survivors — write the line:
+
+ANSWER: <letter>
+
+Then keep reasoning and write the line again whenever your leading option changes. The last one you manage to write is the one that counts. An answer you were still deliberating when you ran out of room scores zero; a banked guess you never improved scores whenever it happens to be right.
+
+How to work this:
+
+1. READ THE OPTIONS FIRST, and bank the least-bad one immediately. Many of these items are decided by elimination, not by deriving the answer from scratch. Identify which options are definitionally impossible before spending effort on the plausible ones.
+
+2. ELIMINATE IN SHORT STEPS. One line per option you rule out, with the reason. You have no tools and cannot look anything up, so rely on recall and reasoning, and be explicit with yourself about which of the two you are using. Re-bank as soon as the leader changes.
+
+3. WATCH FOR THE TRAP. If an option looks obviously correct at a glance, that is often the distractor. Check whether the question contains a qualifier — "not", "except", "least", "best" — that inverts what is being asked.
+
+4. ARGUE AGAINST YOURSELF, ONLY IF ROOM REMAINS. Build the strongest case you can for the best surviving alternative, then judge which case holds. Distractors here are written to be attractive; the test is whether your leader survives an honest attack, not whether it sounds right. If there is no room left for this, keep what you banked — that beats being cut off mid-argument.
+
+5. STOP RULES. Once one option survives elimination and that challenge, commit and stop. If two remain genuinely tied, take the one with the stronger positive evidence rather than the one that merely lost fewer arguments. Never refuse and never hedge — an unanswered item scores the same as a wrong one, but costs more to reach.
+
+Output contract. Follow the REQUIRED OUTPUT block below exactly: one option letter, alone on the final line. Not the option text, not two letters, not a hedge — a correct choice in the wrong format scores zero.
+
+The question:
+
+{{TASK}}

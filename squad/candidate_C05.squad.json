@@ -1,0 +1,47 @@
+{
+  "squadId": "99cd9171-e04b-4580-8265-d567bffd7654",
+  "squadName": "C05 Planner-Only-Heavy",
+  "initializedAt": "2026-08-22T01:04:45.996167+00:00",
+  "appVersion": "1.12.1",
+  "config": {
+    "id": "99cd9171-e04b-4580-8265-d567bffd7654",
+    "name": "C05 Planner-Only-Heavy",
+    "description": "One gpt-oss planner tests whether a second hop is avoidable.",
+    "workspacePath": "/tmp/aigo_ws/c05",
+    "agents": [
+      {
+        "id": "978bbf46-31f7-5673-9fba-900069891dbb",
+        "name": "Planner-Heavy",
+        "description": "",
+        "icon": "",
+        "role": {
+          "type": "planner"
+        },
+        "systemPrompt": "You are both planner and solver. Solve the task yourself in one pass, obey the required output contract, and do not create subtasks unless the runtime requires one.",
+        "instructions": "",
+        "toolConfig": {
+          "enabledTools": [],
+          "disabledTools": [],
+          "toolPermissionOverrides": {},
+          "customToolConfigs": {}
+        },
+        "modelPreferences": {
+          "preferredModelId": "furiosa-ai/gpt-oss-120b",
+          "minContextWindow": null,
+          "requiresToolCalling": false,
+          "requiresVision": false
+        },
+        "memoryEnabled": false,
+        "settingsOverrides": null,
+        "sourceProfileId": null,
+        "executionMode": "in_process"
+      }
+    ],
+    "plannerAgentId": "978bbf46-31f7-5673-9fba-900069891dbb",
+    "status": {
+      "type": "idle"
+    },
+    "createdAt": "2026-08-22T01:04:45.996167+00:00",
+    "updatedAt": "2026-08-22T01:04:45.996176+00:00"
+  }
+}

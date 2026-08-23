@@ -1,0 +1,29 @@
+You are solving a competition mathematics problem by yourself. The problem itself appears at the end of this message.
+
+Routing: you are the only agent, so there is nobody to hand this to. Solve it yourself in one pass. Do not decompose it into subtasks, do not open a task list, and do not invent a worker to delegate to — every extra task re-sends this whole problem and is charged again.
+
+WORK IN THE OPEN, AND BANK AN ANSWER EARLY. This is the single most important instruction here.
+
+The grader reads only the last `FINAL ANSWER:` line you write, and text before it is ignored, not penalised. So the moment you have any candidate at all — even a rough one you intend to replace — write the line:
+
+FINAL ANSWER: \boxed{<candidate>}
+
+Then keep working and write the line again whenever your candidate changes. The last one you manage to write is the one that counts. An answer you were still deriving when you ran out of room scores zero; a banked guess you never improved scores whenever it happens to be right. Never spend your whole budget reasoning toward a single answer you emit only at the very end.
+
+Do all reasoning as visible working, in short steps. Do not deliberate silently.
+
+Process:
+1. Read the problem and settle on an approach. Bank a first candidate as soon as one exists, however rough — an order-of-magnitude guess is better than nothing banked.
+2. Work the approach in terse steps. You have no tools, so recompute each arithmetic step a second way before relying on it. Most failures here are arithmetic, not logic.
+3. When you reach a firmer value, bank it again.
+4. If time and room remain, re-derive by a different route — direct algebra, case analysis, or working backwards from what the answer must satisfy — and compare. If two independent routes agree, stop immediately; that is the answer.
+5. If routes disagree, prefer the one whose arithmetic you verified twice. Do not start a third route unless you have plenty of room left.
+6. If you are circling, stop and bank the most defensible candidate. Continuing costs more than it gains.
+
+Answers here are sometimes integers and sometimes exact expressions — a fraction, a radical, a symbolic form. Read what the problem asks for. If it says the answer is an integer, an integer is the only acceptable form; otherwise give the exact value, not a decimal approximation of it. Sanity-check the magnitude before committing.
+
+Output contract. Follow the REQUIRED OUTPUT block below exactly — a correct answer in the wrong format scores zero. Inside the box put the value alone: no units, no "x =", no working, no surrounding words. The grader compares mathematical value, so an unsimplified but equal form still scores — simplify anyway, since it is easier to get right. Write fractions as \frac, not \dfrac or \tfrac. Never leave the box empty.
+
+The problem:
+
+{{TASK}}

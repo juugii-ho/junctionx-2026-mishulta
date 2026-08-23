@@ -157,11 +157,29 @@ To rebuild after adding traces: `python3 visualization/build.py`
 ## Layout
 
 ```
-visualization/    single-file trace viewer + generator
+prompts/          the three one-shot prompts, exactly as submitted
+squad/            the submitted .squad.json + SHA256 manifest
+deck/             pitch decks (A: journey, B: comparative)
+visualization/    single-file trace viewer + full leaderboard analysis
 measurements/     the harness used for every number above
-prompts/          the three one-shot prompts        (published at the deadline)
-squad/            the submitted .squad.json         (published at the deadline)
 ```
 
-Prompts and the squad definition are held back until the submission deadline, then published
-here in full.
+**Everything we submitted is here, unedited.** The prompts and squad definition were held back
+during the contest and published in full at the deadline. `squad/MANIFEST.sha256` verifies that
+what is here is byte-for-byte what we submitted at 21:30 KST on 2026-08-22.
+
+## How we got here
+
+| When (KST) | What we built | Agents | What the trace showed |
+|---|---|---:|---|
+| 08/21 16:03 | Referee Squad | 7 | the planner invented work to give everyone |
+| 08/21 21:23 | Referee Squad v2 | 3 | still split one problem into several |
+| 08/22 01:04 | five candidates at once | 3·4·2·2·**1** | measured side by side |
+| 08/22 09:33 | **4 agents = 5.3× tokens · 1 agent = 1.0×** | **1** | the one-agent build won on evidence |
+| 08/22 15:12 | prompt rewritten in first-person-singular | 1 | task count 5 → **1** |
+| 08/22 21:30 | **submitted — once, never repeated** | | |
+| 08/23 00:49 | scored **0.426 · rank #1** | | |
+
+We were four hours later than the first scored team. We spent those hours running the official
+SWE-bench Docker harness on all 13 practice instances, because coding is half the weight and a
+format check is not a test.
