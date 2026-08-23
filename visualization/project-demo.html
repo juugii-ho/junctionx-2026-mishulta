@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="MISHULTA가 7인 합의형 스쿼드에서 1인 일체형 정책에 도달한 실험 타임라인">
+<title>MISHULTA — 측정으로 1명에 도달한 과정</title>
+<style>
+:root{
+  --bg:#f5f7fa;--paper:#fff;--ink:#101820;--sub:#465568;--muted:#748296;--line:#dce3eb;
+  --blue:#2563eb;--green:#15803d;--green-bg:#ecf9f0;--red:#dc2626;--red-bg:#fff2f2;
+  --amber:#b45309;--dark:#111923;--rail:270px;
+  --sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}html{font-size:100%;scroll-behavior:smooth;scroll-snap-type:y mandatory;max-width:100%;overflow-x:hidden}body{margin:0;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}.shell{display:block}.content{margin-left:var(--rail);min-width:0}
+.rail{position:fixed;left:0;top:0;width:var(--rail);height:100vh;background:var(--dark);color:#e8edf5;padding:34px 24px;display:flex!important;flex-direction:column;z-index:9999;visibility:visible;transform:translateZ(0)}
+.brand{font:800 14px/1.3 var(--mono);letter-spacing:.13em;color:#8bb2ff;text-transform:uppercase}.brand strong{display:block;color:#fff;font:800 24px/1.15 var(--sans);letter-spacing:-.04em;margin-top:10px;text-transform:none}
+.timeline{position:relative;margin:34px 0 20px;padding-left:26px;display:grid;gap:3px}.timeline:before{content:"";position:absolute;left:7px;top:9px;bottom:9px;width:2px;background:#344155}.timeline:after{content:"";position:absolute;left:7px;top:9px;width:2px;height:var(--progress,0%);background:#67e08a;transition:height .35s ease}
+.time-link{position:relative;text-decoration:none;border-radius:9px;padding:9px 9px 9px 12px;color:#95a2b4;transition:.2s}.time-link:before{content:"";position:absolute;left:-23px;top:16px;width:10px;height:10px;border-radius:50%;background:#344155;border:2px solid var(--dark);transition:.2s}.time-link small{display:block;font:700 12px/1.2 var(--mono);color:#718097;margin-bottom:5px;word-break:keep-all}.time-link span{display:block;font-size:15px;line-height:1.4;font-weight:650}.time-link:hover{background:#1a2533;color:#fff}.time-link.active{background:#1c2b24;color:#f1fff5}.time-link.active:before{background:#4ade80;box-shadow:0 0 0 4px #4ade8030}.time-link.active small{color:#70df91}
+.rail-bottom{margin-top:auto;display:grid;gap:10px}.rail-btn{border:1px solid #344155;background:#1a2533;color:#e8edf5;border-radius:8px;padding:10px 12px;text-align:left;font:650 15px/1.4 var(--sans);cursor:pointer;word-break:keep-all}.rail-btn:hover,.rail-btn:focus-visible{border-color:#70a0ff;outline:none}.rail-note{font:13px/1.5 var(--mono);color:#6f7d90}
+.chapter{min-height:100vh;scroll-snap-align:start;background:var(--paper);border-bottom:1px solid var(--line);padding:6.5vh clamp(42px,6vw,92px) 5vh;display:flex;flex-direction:column;position:relative;overflow:hidden}.chapter:nth-child(even){background:#fbfcfe}
+.eyebrow{font:750 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}.chapter h1{font-size:clamp(42px,5.2vw,76px);line-height:1.02;letter-spacing:-.06em;margin:0;max-width:1050px}.chapter h2{font-size:clamp(33px,4vw,58px);line-height:1.08;letter-spacing:-.05em;margin:0;max-width:1050px}.intro{font-size:clamp(18px,1.65vw,25px);line-height:1.55;color:var(--sub);max-width:940px;margin:22px 0 0}.page-no{position:absolute;right:34px;top:28px;font:700 12px/1 var(--mono);color:#a4afbc}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:24px;width:max-content;padding:9px 13px;border-radius:999px;background:#eef3f9;color:#526276;font:700 14px/1.4 var(--mono);word-break:keep-all}.status i{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}.status.warn i{background:var(--amber)}.status.good i{background:#22c55e}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;min-height:0}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.card{min-width:0;max-width:100%;overflow-wrap:break-word;background:#f5f7fa;border:1px solid var(--line);border-radius:15px;padding:22px}.card h3{font-size:21px;line-height:1.5;margin:0 0 12px;letter-spacing:-.025em}.card p,.card li{font-size:17px;line-height:1.5;color:var(--sub)}.card ul,.card ol{margin:8px 0 0;padding-left:20px}.card li{margin:6px 0}.card.dark{background:var(--dark);color:#fff;border-color:var(--dark)}.card.dark p,.card.dark li{color:#b8c3d1}.card.green{background:var(--green-bg);border-color:#bce8c9}.card.red{background:var(--red-bg);border-color:#f1c7c7}
+.section-label{font:750 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}.big{font:850 clamp(40px,5vw,72px)/.95 var(--sans);letter-spacing:-.06em}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.metric{border-top:3px solid var(--blue);background:#f3f6fa;padding:18px}.metric b{display:block;font:850 clamp(27px,3vw,46px)/1 var(--sans);letter-spacing:-.05em}.metric span{display:block;margin-top:8px;font-size:15px;line-height:1.5;color:var(--muted)}.metric.bad b{color:var(--red)}.metric.good b{color:var(--green)}
+.premises{counter-reset:item;display:grid;grid-template-columns:1fr;gap:0;margin:26px 0 0;padding:0;list-style:none}.premises li{counter-increment:item;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:13px 15px;border-top:1px solid var(--line);font-size:17px;line-height:1.5}.premises li:before{content:counter(item);font:800 18px/1 var(--mono);color:var(--blue)}
+.model-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.model{padding:22px;border:1px solid var(--line);border-radius:15px;background:#fff}.model .cost{font:800 13px/1.4 var(--mono);color:var(--blue)}.model h3{font-size:27px;line-height:1.4;margin:10px 0 8px;letter-spacing:-.04em}.model p{margin:0;color:var(--sub);font-size:16px;line-height:1.5}
+.org{margin-top:14px;background:#f5f7fa;border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;justify-items:center;gap:10px}.node{min-width:150px;text-align:center;border:1px solid #cbd6e2;background:#fff;border-radius:10px;padding:11px 14px;font-weight:750;font-size:16px;line-height:1.45;box-shadow:0 4px 12px #1b2b3b0b}.node.primary{background:#eaf1ff;border-color:#9cbcff;color:#174aaa}.node.expensive{background:#fff0f0;border-color:#efb0b0;color:#b91c1c}.node.final{background:#e9f9ee;border-color:#95d8aa;color:#116d32}.arrow{font:800 18px/1 var(--mono);color:#8190a3}.branch{display:flex;gap:12px;position:relative}.branch .node{min-width:125px}.org-caption{font-size:14px;color:var(--muted);line-height:1.5;text-align:center;max-width:520px}
+.facts{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}.facts th,.facts td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left}.facts th{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.facts .num{text-align:right;font-family:var(--mono)}.facts tr.good{background:var(--green-bg)}.facts .red{color:var(--red)}
+.decision{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}.decision h4{margin:0 0 9px;font-size:17px;line-height:1.5}.decision ul{margin:0;padding-left:18px}.decision li{font-size:16px;line-height:1.5;margin:5px 0}.keep{border-left:5px solid var(--green);background:var(--green-bg);padding:14px 18px}.drop{border-left:5px solid var(--red);background:var(--red-bg);padding:14px 18px}
+.candidate-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}.candidate{border:1px solid var(--line);background:#f5f7fa;border-radius:12px;padding:15px;min-height:145px;display:flex;flex-direction:column;min-width:0}.candidate b{font-size:16px;line-height:1.45}.candidate .agents{font:850 34px/1 var(--sans);letter-spacing:-.05em;margin:12px 0;color:var(--blue)}.candidate small{font-size:14px;line-height:1.5;color:var(--muted)}.candidate .tasks{margin-top:auto;font:750 13px/1.4 var(--mono);color:var(--red)}.candidate.winner{background:var(--green-bg);border-color:#9dd7af}.candidate.winner .agents,.candidate.winner .tasks{color:var(--green)}
+.bars{display:grid;gap:14px;margin-top:25px}.bar-row{display:grid;grid-template-columns:170px 1fr 80px;gap:14px;align-items:center}.bar-row label{font-weight:750;font-size:16px}.bar{height:20px;background:#edf1f5;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:inherit}.bar-row.good .bar i{background:var(--green)}.bar-row output{text-align:right;font:750 14px/1.4 var(--mono)}
+.policy{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}.policy .card{min-height:180px}.policy .card h3{color:var(--blue)}.role-map{display:grid;gap:0;margin-top:16px}.role-map div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #344150;font-size:15px;line-height:1.5}.role-map b{font-family:var(--mono);color:#77a6ff}.role-map span{color:#c0cad6}
+.score-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;margin-top:26px}.score{font:900 clamp(92px,11vw,170px)/.8 var(--sans);letter-spacing:-.075em;color:var(--green)}.rank{font-size:30px;line-height:1.5;font-weight:850;margin-top:14px}.clock{display:grid;margin-top:12px}.tick{display:grid;grid-template-columns:95px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}.tick time{font:750 13px/1.4 var(--mono);color:var(--blue)}.closing{font-size:clamp(22px,2.5vw,38px);line-height:1.5;font-weight:850;letter-spacing:-.04em;margin-top:auto;max-width:1060px}.closing em{font-style:normal;color:var(--green)}
+.chapter#p3 .org{padding:14px;gap:6px}.chapter#p3 .node{padding:8px 12px;font-size:14px}.chapter#p3 .node small{font-size:12px}.chapter#p3 .org-caption{font-size:12px}.chapter#p3 .facts th,.chapter#p3 .facts td{padding:6px 7px;font-size:14px}@media(min-width:981px){.chapter#p3 h2{font-size:clamp(30px,3.4vw,48px);white-space:nowrap}}
+.source-tag{position:absolute;right:34px;bottom:22px;font:700 12px/1.4 var(--mono);color:#9aa6b4}.overlay{position:fixed;z-index:50;inset:0;background:#101820f2;color:#e8eef6;display:none;overflow:auto;padding:7vh 9vw}.overlay.open{display:block}.overlay h2{font-size:36px;line-height:1.5;margin:0 0 22px}.overlay p,.overlay li{font-size:17px;line-height:1.7;max-width:980px}.overlay code{color:#8bb2ff}
+.scroll-cue{position:fixed;right:24px;bottom:22px;z-index:15;border:1px solid var(--line);background:#fffffff0;border-radius:999px;padding:9px 13px;font:700 11px/1 var(--mono);color:#637287;box-shadow:0 5px 20px #21324718}.policy{grid-template-columns:1fr}.policy .card{min-height:0;padding:16px 20px}.chapter#p4 .metric{padding:10px 12px}.chapter#p4 .metric span{display:none}.chapter#p7 .card.dark{padding:14px 18px}.chapter#p7 .role-map{margin-top:8px}.chapter#p7 .role-map div{padding:4px 0;font-size:14px;line-height:1.3}.chapter#p7 .policy{gap:6px}.chapter#p7 .policy .card{padding:8px 12px}.chapter#p7 .policy .card h3{font-size:18px;margin:0 0 3px}.chapter#p7 .policy .card p{font-size:15px;line-height:1.35;margin:0}.chapter#p7 .decision{margin-top:10px}.chapter#p8 .score-layout{grid-template-columns:1fr}
+@media(max-width:980px){:root{--rail:0px}.content{margin-left:0;width:100%;min-width:0}.rail{position:sticky;width:100%;height:auto;padding:13px 14px;display:block!important;transform:none}.brand{display:none}.timeline{width:100%;max-width:100vw;display:flex;overflow-x:auto;margin:0;padding:0 0 4px;gap:7px}.timeline:before,.timeline:after{display:none}.time-link{min-width:max-content;padding:8px 10px}.time-link:before{display:none}.time-link small{margin-bottom:3px}.time-link span{font-size:12px}.rail-bottom{display:none}.chapter{width:100%;min-width:0;max-width:100%;padding:6vh 24px 5vh;min-height:calc(100vh - 75px);overflow:hidden}.chapter h1,.chapter h2,.intro{max-width:100%;overflow-wrap:anywhere}.grid-2,.grid-3,.score-layout{grid-template-columns:minmax(0,1fr);min-width:0}.candidate-grid{grid-template-columns:1fr 1fr}.model-row,.policy{grid-template-columns:minmax(0,1fr)}.metric-row{grid-template-columns:1fr 1fr}.premises{grid-template-columns:minmax(0,1fr)}.org{max-width:100%;margin-bottom:12px}.facts{display:block;max-width:100%;overflow-x:auto}.scroll-cue{display:none}}
+@media(max-width:560px){html{scroll-snap-type:none}.chapter h1{font-size:40px}.chapter h2{font-size:32px}.intro{font-size:17px}.candidate-grid{grid-template-columns:1fr}.metric-row{grid-template-columns:1fr}.decision{grid-template-columns:1fr}.branch{flex-direction:column;max-width:100%}.bar-row{grid-template-columns:115px minmax(0,1fr) 55px}.page-no,.source-tag{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.timeline:after,.time-link{transition:none}}
+@media print{html{scroll-snap-type:none}.rail,.scroll-cue,.overlay{display:none!important}.shell{display:block}.chapter{height:100vh;page-break-after:always;padding:50px 60px}.page-no,.source-tag{display:block}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="rail" aria-label="제작 타임라인">
+  <div class="brand">MISHULTA TRACE<strong>측정으로 1명에<br>도달한 과정</strong></div>
+  <nav class="timeline" id="timeline">
+    <a class="time-link active" href="#p1"><small>08/22 · 01:03</small><span>A안이 먼저 생겼다</span></a>
+    <a class="time-link" href="#p2"><small>08/22 · 03:24–04:00</small><span>모델 접근권이 열렸다</span></a>
+    <a class="time-link" href="#p3"><small>08/22 · 03:24–09:57</small><span>A · 합의형 7인</span></a>
+    <a class="time-link" href="#p4"><small>08/22 · 06:23 / 11:58</small><span>B · 라우팅형 3인</span></a>
+    <a class="time-link" href="#p5"><small>08/22 · 10:04–14:05</small><span>C · 다섯 후보</span></a>
+    <a class="time-link" href="#p6"><small>08/22 · 14:05</small><span>C · trace가 판정했다</span></a>
+    <a class="time-link" href="#p7"><small>08/22 · 15:12–19:45</small><span>C05 · 일체형</span></a>
+    <a class="time-link" href="#p8"><small>08/22–23 · 21:30–00:49</small><span>한 번 제출, 0.426</span></a>
+  </nav>
+  <div class="rail-bottom"><button class="rail-btn" id="sourceBtn">근거와 한계 보기 · S</button><div class="rail-note">↑ ↓ / PageUp PageDown 이동<br>모든 시각은 KST</div></div>
+</aside>
+
+<main class="content">
+<section class="chapter" id="p1" data-index="0">
+  <span class="page-no">01 / 08</span><div class="eyebrow">08/22 01:03 KST · 모델 키가 오기 전</div>
+  <h1>답을 잘 내는 조직부터<br>그렸습니다.</h1>
+  <p class="intro">첫 가설은 자연스러웠습니다. 여러 명이 독립적으로 풀고, 검증하고, 의견이 갈릴 때만 비싼 모델을 부르면 정확도와 비용을 함께 잡을 수 있다고 생각했습니다.</p>
+  <div class="grid-2">
+    <div class="card dark"><div class="section-label">처음 만든 구조</div><div class="big">7 roles</div><ul><li>Planner 1</li><li>독립 Solver 3</li><li>Verifier 1</li><li>Referee 1</li><li>Arbiter 1</li></ul></div>
+    <div class="card"><div class="section-label">핵심 전제</div><ol class="premises"><li>여러 독립 풀이가 한 풀이보다 정확하다.</li><li>값싼 합의가 비싼 호출을 줄인다.</li><li>의견이 갈릴 때만 Arbiter를 부른다.</li><li>Referee가 멈출 시점을 통제한다.</li></ol></div>
+  </div>
+  <div class="status warn"><i></i> 서버 정규화 완료 · 실제 모델 배치 없음 · 실행 증거 없음</div>
+  <span class="source-tag">Referee v1 server-normalized config</span>
+</section>
+
+<section class="chapter" id="p2" data-index="1">
+  <span class="page-no">02 / 08</span><div class="eyebrow">08/22 03:24:42–04:00 KST · 접근권 확보</div>
+  <h2>가설을 실제 모델에<br>물어볼 수 있게 됐습니다.</h2>
+  <p class="intro">03:24:42에 로컬 대회 자격증명 파일이 만들어졌습니다. 04:00까지 endpoint와 세 모델 연결을 확인했습니다. 이 시점부터 조직도는 설명이 아니라 검증 대상이 됐습니다.</p>
+  <div class="model-row">
+    <article class="model"><div class="cost">REFERENCE COST · 1×</div><h3>Qwen3-32B</h3><p>가장 싼 모델. Generic에서는 강했지만 Math와 Coding에서 격차가 컸습니다.</p></article>
+    <article class="model"><div class="cost">REFERENCE COST · 2×</div><h3>gpt-oss-120b</h3><p>Math와 Coding의 최강 후보. 최종 단일 모델로 남았습니다.</p></article>
+    <article class="model"><div class="cost">REFERENCE COST · 3×</div><h3>K-EXAONE-236B</h3><p>가장 컸지만 reasoning이 출력 예산을 소진했습니다.</p></article>
+  </div>
+  <div class="metric-row"><div class="metric"><b>59</b><span>Math practice 문항</span></div><div class="metric"><b>42</b><span>Generic practice 문항</span></div><div class="metric"><b>20</b><span>Coding practice 문항</span></div></div>
+  <div class="status good"><i></i> OpenAI-compatible endpoint · 3개 모델 · 공개 정답 기반 자동 채점</div>
+  <span class="source-tag">RECOVERY.md · FINDINGS.md · local credential metadata</span>
+</section>
+
+<section class="chapter" id="p3" data-index="2">
+  <span class="page-no">03 / 08</span><div class="eyebrow">A · 합의형 7인 Referee Squad</div>
+  <h2>합의는 난도를 알려 줬지만 비쌌습니다.</h2>
+  <div class="grid-2">
+    <div>
+      <div class="card"><div class="section-label">가설</div><p>Qwen 세 명이 먼저 풀고, Verifier와 Referee가 합의를 확인합니다. 답이 갈릴 때만 EXAONE Arbiter로 승급합니다.</p></div>
+      <div class="org" aria-label="7인 Referee Squad 조직도"><div class="node primary">Planner<br><small>model unassigned</small></div><div class="arrow">↓</div><div class="branch"><div class="node">Solver A<br><small>planned Qwen</small></div><div class="node">Solver B<br><small>planned Qwen</small></div><div class="node">Solver C<br><small>planned Qwen</small></div></div><div class="arrow">↓</div><div class="node">Verifier<br><small>planned reviewer</small></div><div class="arrow">↓</div><div class="node final">Referee<br><small>final decision</small></div><div class="arrow">갈릴 때만 ↓</div><div class="node expensive">EXAONE Arbiter<br><small>3× candidate</small></div><div class="org-caption">7개 역할 · 초기 조직도에는 실제 모델 배치가 없었습니다.</div></div>
+    </div>
+    <div>
+      <div class="card"><div class="section-label">결과</div><table class="facts"><thead><tr><th>Math 구성</th><th class="num">정확도</th><th class="num">가중 토큰/문항</th></tr></thead><tbody><tr><td>Qwen 1회</td><td class="num">52.5%</td><td class="num">1,747</td></tr><tr><td>Qwen 3표</td><td class="num red">45.8%</td><td class="num red">5,151</td></tr><tr class="good"><td>gpt-oss 직접</td><td class="num">76.3%</td><td class="num">4,981</td></tr><tr><td>3표 gate + 승급</td><td class="num">76.3%</td><td class="num red">8,022</td></tr><tr><td>EXAONE</td><td class="num">54.2%</td><td class="num red">19,960</td></tr></tbody></table></div>
+      <div class="decision"><div class="keep"><h4>남긴 것</h4><ul><li>후보 답 검증</li><li>갈릴 때만 더 생각하기</li><li>중단 규칙</li><li>마지막 유효 답 출력</li></ul></div><div class="drop"><h4>버린 것</h4><ul><li>기본 3표 다수결</li><li>항상 Verifier 호출</li><li>EXAONE Arbiter</li><li>합의 자체를 사는 구조</li></ul></div></div>
+    </div>
+  </div>
+  <span class="source-tag">RESULTS.md · majority p=0.344</span>
+</section>
+
+<section class="chapter" id="p4" data-index="3">
+  <span class="page-no">04 / 08</span><div class="eyebrow">B · 트랙 라우팅형 3인 Referee Squad v2</div>
+  <h2>모델 선택은 맞았고<br>Planner의 실행은 달랐습니다.</h2>
+  <div class="grid-2">
+    <div>
+      <div class="card"><div class="section-label">가설</div><p>토론을 줄이고 분류와 라우팅만 남깁니다. Math·Coding은 gpt-oss, Generic은 Qwen에 맡깁니다.</p></div>
+      <div class="org" aria-label="3인 라우팅 Squad 조직도"><div class="node primary">Qwen Planner</div><div class="arrow">↓ track 분류</div><div class="branch"><div class="node">gpt Heavy<br><small>Math · Coding</small></div><div class="node">Qwen Light<br><small>Generic</small></div></div><div class="org-caption">3개 역할 · 트랙별 모델 선택 · worker 1명 목표</div></div>
+      <div class="section-label" style="margin-top:18px">실제 AI:GO 결과</div><div class="metric-row"><div class="metric bad"><b>2 tasks</b></div><div class="metric bad"><b>역할 반전</b></div><div class="metric bad"><b>원문 재전송</b></div></div>
+    </div>
+    <div>
+      <div class="decision"><div class="keep"><h4>남긴 것</h4><ul><li>트랙마다 다른 풀이 정책</li><li>Math/Generic/Coding prompt 분리</li><li>gpt-oss를 균형 모델로 선택</li></ul></div><div class="drop"><h4>버린 것</h4><ul><li>Planner의 트랙 분류</li><li>prompt 기반 worker 지정</li><li>여러 handoff</li><li>모델 라우팅</li></ul></div></div>
+      <div class="card green" style="margin-top:16px"><h3>남은 구분</h3><p>모델 라우팅 자리에 <b>정책 라우팅</b>이 들어갔습니다. 세 트랙은 서로 다른 one-shot prompt를 받습니다.</p></div>
+    </div>
+  </div>
+  <span class="source-tag">candidate_squad_v2.json · C01 events.jsonl</span>
+</section>
+
+<section class="chapter" id="p5" data-index="4">
+  <span class="page-no">05 / 08</span><div class="eyebrow">C · 다섯 후보를 같은 시각에 생성, 차례로 실행</div>
+  <h2>trace를 나란히 놓았습니다.</h2>
+  <p class="intro">10:04 KST에 다섯 workspace를 만들었습니다. 실행은 11:51–14:05에 순차적으로 진행했습니다. 비교 대상은 “누가 더 그럴듯한가”가 아니라 “실제로 몇 task를 만드는가”였습니다.</p>
+  <div class="candidate-grid">
+    <article class="candidate"><b>C01 Router-3</b><div class="agents">3명</div><small>Qwen Planner<br>gpt Heavy + Qwen Light</small><div class="tasks">관측 2 tasks</div></article>
+    <article class="candidate"><b>C02 Specialist-4</b><div class="agents">4명</div><small>Qwen Planner<br>gpt×2 + Qwen×1</small><div class="tasks">Math 1 / Generic 4</div></article>
+    <article class="candidate"><b>C03 Heavy-2</b><div class="agents">2명</div><small>Qwen Planner<br>gpt Universal-Heavy</small><div class="tasks">관측 3 tasks</div></article>
+    <article class="candidate"><b>C04 Light-2</b><div class="agents">2명</div><small>Qwen Planner<br>Qwen Universal-Light</small><div class="tasks">완전한 E2E 없음</div></article>
+    <article class="candidate winner"><b>C05 Solo-gpt</b><div class="agents">1명</div><small>gpt-oss Planner<br>계획과 해결을 한 agent에서</small><div class="tasks">반복해서 1 task</div></article>
+  </div>
+  <div class="org c-org" aria-label="C안 다섯 후보 병렬 비교 조직도"><div class="node primary">C안 후보군 · 병렬 측정</div><div class="arrow">↓ 같은 문제·같은 trace 기준</div><div class="branch"><div class="node">C01 · 3명<br><small>Qwen Planner<br>gpt Heavy + Qwen Light</small></div><div class="node">C02 · 4명<br><small>Qwen Planner<br>gpt×2 + Qwen×1</small></div><div class="node">C03 · 2명<br><small>Qwen Planner<br>gpt Universal-Heavy</small></div><div class="node">C04 · 2명<br><small>Qwen Planner<br>Qwen Universal-Light</small></div><div class="node final">C05 · 1명<br><small>gpt-oss Planner<br>계획 + 해결 일체형</small></div></div><div class="org-caption">다섯 후보를 논쟁시키지 않고 같은 관측 단위로 비교했습니다.</div></div>
+  <span class="source-tag">gui_workspaces · actual GUI events.jsonl</span>
+</section>
+
+<section class="chapter" id="p6" data-index="5">
+  <span class="page-no">06 / 08</span><div class="eyebrow">C · trace가 판정한 것</div>
+  <h2>에이전트 수보다 task 수가<br>비용에 가까웠습니다.</h2>
+  <div class="grid-2">
+    <div>
+      <div class="bars"><div class="bar-row"><label>C01 · 3명</label><div class="bar"><i style="width:40%"></i></div><output>2 tasks</output></div><div class="bar-row"><label>C02 · 4명</label><div class="bar"><i style="width:80%"></i></div><output>4 tasks</output></div><div class="bar-row"><label>C03 · 2명</label><div class="bar"><i style="width:60%"></i></div><output>3 tasks</output></div><div class="bar-row good"><label>C05 · 1명</label><div class="bar"><i style="width:20%"></i></div><output>1 task</output></div></div>
+      <div class="card" style="margin-top:22px"><div class="section-label">관측이 바꾼 질문</div><p>“몇 명이 협업하는가?”에서 “한 문항이 몇 task와 몇 호출로 증폭되는가?”로 측정 단위를 바꿨습니다.</p></div>
+    </div>
+    <div>
+      <div class="decision"><div class="keep"><h4>남긴 것</h4><ul><li>후보를 같은 trace 형식으로 비교</li><li>tasks/item과 requests/item 측정</li><li>실패 후보도 보존</li><li>트랙별 풀이 정책</li></ul></div><div class="drop"><h4>버린 것</h4><ul><li>역할 수를 품질로 간주</li><li>직접 호출을 Squad 성능으로 간주</li><li>사용 가능한 역할을 모두 사용</li><li>한 번의 A/B를 인과로 해석</li></ul></div></div>
+      <div class="card red" style="margin-top:18px"><h3>정직한 한계</h3><p>“같은 squad에서 한 문장만 바꿔 5→1”이라고 단정할 수 없습니다. 확인된 것은 여러 1인 실행에서 3·5 task가 나왔고, 최종 C05와 anti-decomposition 지시에서 1 task가 반복됐다는 사실입니다.</p></div>
+    </div>
+  </div>
+  <span class="source-tag">SHARED_LOG v1-A–N · endpoint variance</span>
+</section>
+
+<section class="chapter" id="p7" data-index="6">
+  <span class="page-no">07 / 08</span><div class="eyebrow">C05 Planner-Only-Heavy · 15:12–19:45 KST</div>
+  <h2>같은 gpt-oss도<br>정책에 따라 다른 시스템이 됐습니다.</h2>
+  <div class="grid-2">
+    <div class="card dark">
+      <div class="section-label" style="color:#7faaff">역할을 한 곳에 압축</div><div class="big">1 agent</div>
+      <div class="role-map"><div><b>Planner</b><span>접근법을 한 번 선택</span></div><div><b>Solver</b><span>필요할 때만 다른 경로 확인</span></div><div><b>Verifier</b><span>산술·회귀 위험 재검사</span></div><div><b>Referee</b><span>답을 먼저 저장하고 멈춤</span></div><div><b>Router</b><span>트랙별 prompt policy</span></div></div>
+    </div>
+    <div>
+      <div class="policy"><article class="card"><h3>Math</h3><p>후보 답이 생기면 먼저 기록합니다. 개선될 때 마지막 답을 덮어씁니다.</p></article><article class="card"><h3>Generic</h3><p>선택지를 먼저 읽고 소거합니다. 반전 표현을 확인하고 강한 대안만 한 번 검토합니다.</p></article><article class="card"><h3>Coding</h3><p>수정과 신규 프로그램을 구분합니다. exact patch와 실제 경로를 지키고 format 예시를 복사하지 않습니다.</p></article></div>
+      <div class="decision"><div class="keep"><h4>남긴 것</h4><ul><li>계획·해결·검증·중단 기능</li><li>Math 조기 답 저장</li><li>Generic 선택 절차</li><li>Coding A-lite 방어</li></ul></div><div class="drop"><h4>버린 것</h4><ul><li>별도 Arbiter</li><li>모델 간 handoff</li><li>항상 여러 풀이 생성</li><li>tools와 memory</li></ul></div></div>
+    </div>
+  </div>
+  <div class="status good"><i></i> 18:45 A-lite · 19:45 Docker 6/13 재검증 · 21:30 제출 동결</div>
+  <span class="source-tag">Frozen prompts · SWE-bench Docker · C05 trace</span>
+</section>
+
+<section class="chapter" id="p8" data-index="7">
+  <span class="page-no">08 / 08</span><div class="eyebrow">08/22 21:30 제출 → 08/23 00:49 게시</div>
+  <h2>한 번 제출했습니다.<br>점수는 0.426이었습니다.</h2>
+  <div class="score-layout">
+    <div><div class="score">0.426</div><div class="rank">Benchmark 1위 · 제출 1회</div><table class="facts" style="margin-top:22px"><thead><tr><th>Track</th><th class="num">Practice</th><th class="num">Hidden</th><th class="num">Drop</th></tr></thead><tbody><tr><td>Coding</td><td class="num">65.0%</td><td class="num">21.1%</td><td class="num red">−43.9%p</td></tr><tr><td>Math</td><td class="num">76.3%</td><td class="num">53.8%</td><td class="num" style="color:var(--amber)">−22.5%p</td></tr><tr class="good"><td>Generic</td><td class="num">76.2%</td><td class="num">74.5%</td><td class="num">−1.7%p</td></tr></tbody></table></div>
+  </div>
+  <p class="closing"><em>문항당 task 수</em>를 먼저 측정하십시오. 에이전트 수는 그 다음입니다. 실패한 후보를 보존하십시오.</p>
+  <span class="source-tag">Public leaderboard snapshot · 2026-08-23 10:03 KST</span>
+</section>
+</main>
+</div>
+
+<button class="scroll-cue" id="nextBtn" aria-label="다음 장면으로 이동">다음 장면 ↓</button>
+<div class="overlay" id="sources" role="dialog" aria-modal="true" aria-label="근거와 한계"><h2>근거와 한계</h2><ul><li><code>results_from_cos/RESULTS.md</code> — direct-model 전량 실험</li><li><code>inbox/specs/squad_referee_v1.SERVER_NORMALIZED.json</code> — A안 7인 구조</li><li><code>results_from_cos/candidate_squad_v2.json</code> — B안 3인 구조</li><li><code>experiments/squad-tournament/gui_workspaces/</code> — C01–C05</li><li><code>experiments/squad-tournament/runs/gui/*/logs/events.jsonl</code> — 실제 AI:GO trace</li><li><code>experiments/squad-tournament/swebench/FINAL_13_OF_13.md</code> — Docker 결과</li><li><code>experiments/squad-tournament/DIALECTIC_BUILD_TIMELINE_2026-08-23.md</code> — 교정된 KST 전체 서사</li><li><code>submission.jxc.events.lablup.ai:8444/leaderboard</code> — 공개 run 지표</li></ul><p>한계: 03:24:42는 API 키 전달 메시지 시각이 아니라 로컬 자격증명 파일 생성 시각입니다. 타팀의 공개 게시 시각은 그 팀의 실험 시작 시각이나 내부 설계를 보여 주지 않습니다. 상위 run이 약 2 calls/item에 모인 것은 상관이며 인과의 증명은 아닙니다.</p><p><button class="rail-btn" id="closeSources">닫기 · Esc</button></p></div>
+
+<script>
+(()=>{const chapters=[...document.querySelectorAll('.chapter')],links=[...document.querySelectorAll('.time-link')],timeline=document.getElementById('timeline'),sources=document.getElementById('sources');const params=new URLSearchParams(location.search),render=params.get('render'),requested=render||params.get('page')||location.hash.slice(1);let active=Math.max(0,chapters.findIndex(c=>c.id===requested));function setActive(i){active=Math.max(0,Math.min(chapters.length-1,i));links.forEach((a,n)=>a.classList.toggle('active',n===active));timeline.style.setProperty('--progress',`${active/(chapters.length-1)*100}%`);if(!render&&location.hash!==`#${chapters[active].id}`)history.replaceState(null,'',`${location.pathname}${location.search}#${chapters[active].id}`)}if(render){document.documentElement.style.scrollSnapType='none';chapters.forEach((c,i)=>c.style.display=i===active?'flex':'none');window.scrollTo(0,0);setActive(active)}else{const io=new IntersectionObserver(es=>{const hit=es.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(hit)setActive(Number(hit.target.dataset.index))},{threshold:[.45,.6,.75]});chapters.forEach(c=>io.observe(c));requestAnimationFrame(()=>requestAnimationFrame(()=>{chapters[active].scrollIntoView({behavior:'auto',block:'start'});setActive(active)}))}links.forEach((a,i)=>a.addEventListener('click',()=>setActive(i)));function go(d){chapters[Math.max(0,Math.min(chapters.length-1,active+d))].scrollIntoView({behavior:'smooth'})}document.getElementById('nextBtn').onclick=()=>go(1);document.addEventListener('keydown',e=>{if(e.key==='Escape'){sources.classList.remove('open');return}if(sources.classList.contains('open'))return;if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1)}else if(e.key==='Home')chapters[0].scrollIntoView();else if(e.key==='End')chapters.at(-1).scrollIntoView();else if(e.key.toLowerCase()==='s')sources.classList.add('open')});document.getElementById('sourceBtn').onclick=()=>sources.classList.add('open');document.getElementById('closeSources').onclick=()=>sources.classList.remove('open')})();
+</script>
+</body>
+</html>
